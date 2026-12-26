@@ -1,0 +1,59 @@
+# Afterlife crawler preferences
+# Canonical file name: /robots.txt (not /robot.txt)
+# Search-oriented bots are allowed. Training-oriented crawlers are disallowed by default.
+# These are voluntary crawler instructions, not access control or a security boundary.
+
+User-agent: *
+Allow: /
+
+# OpenAI: allow ChatGPT search; do not opt in to GPTBot model-training crawls.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic: allow search and user-requested fetches; disallow ClaudeBot training crawls.
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity search and user-requested fetch agents.
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google Search uses Googlebot. Google-Extended is a separate usage-control token,
+# not a separate crawler; disallow it to express a no-training / no-non-Search-grounding preference.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+# Apple search crawler is allowed; Applebot-Extended usage extension is disallowed.
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# Bing search crawler.
+User-agent: Bingbot
+Allow: /
+
+# Common Crawl dataset crawler: disallowed by default.
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://afterlife.github.io/sitemap.xml

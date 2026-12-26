@@ -1,0 +1,8 @@
+COMPATIBILITY NOTE
+==================
+The standard crawler-policy filename is robots.txt (plural).
+Use /robots.txt as the authoritative crawler policy for this website:
+https://afterlife.github.io/robots.txt
+
+This singular /robot.txt file is included only because it was specifically requested.
+Many search engines and crawlers do not check this filename.

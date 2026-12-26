@@ -1,0 +1,15 @@
+/* TEAM */
+Project: Afterlife
+Website: https://afterlife.github.io/
+Repository: https://github.com/sleep-zzz0/Afterlife
+
+/* SITE */
+Purpose: Public information and download landing page for Afterlife.
+Main file: index.html (self-contained HTML, CSS, and JavaScript).
+Primary platform: Windows desktop.
+Project technologies stated by README: C#, .NET, WPF.
+
+/* CONTACT */
+Support and feedback: https://github.com/sleep-zzz0/Afterlife/issues
+
+No personal names, private contact details, or unsupported company claims are published here.

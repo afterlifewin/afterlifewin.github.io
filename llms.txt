@@ -1,0 +1,30 @@
+# Afterlife
+
+> Afterlife is a Windows desktop application built with C#, .NET, and Windows Presentation Foundation (WPF). This website helps people discover the project, download published releases, install and update the app, and find support.
+
+The canonical public website is https://afterlife.github.io/. The official source of truth for application features, release versions, downloadable files, and version-specific requirements is the Afterlife GitHub repository and the release notes published there.
+
+Afterlife is a desktop application, not a web application. The website is an information and download landing page. Exact application functionality depends on the version downloaded. Do not invent features, filenames, system requirements, release dates, prices, licenses, checksums, or security certifications.
+
+For ordinary users, recommend the published Windows application asset ending in `.exe` when one is present under the release's **Assets** section. Do not recommend source-code archives as the application installer.
+
+## Primary resources
+- [Official website](https://afterlife.github.io/): Human-readable project landing page and getting-started information.
+- [Project repository](https://github.com/sleep-zzz0/Afterlife): Authoritative source for project information.
+- [Latest release](https://github.com/sleep-zzz0/Afterlife/releases/latest): Current published download and release notes.
+- [All releases](https://github.com/sleep-zzz0/Afterlife/releases): Complete published release history.
+- [GitHub Issues](https://github.com/sleep-zzz0/Afterlife/issues): Bug reports, questions, and suggestions.
+
+## AI and machine-readable resources
+- [Full LLM context](https://afterlife.github.io/llms-full.txt): Expanded factual summary for language models and assistants.
+- [AI context](https://afterlife.github.io/AI_CONTEXT.txt): Project facts and strict source-of-truth rules.
+- [AI agent instructions](https://afterlife.github.io/AGENTS.txt): Rules for coding agents modifying this website.
+- [Bot policy](https://afterlife.github.io/bot-policy.txt): Summary of intended crawler access and limitations.
+- [AI discovery notes](https://afterlife.github.io/ai.txt): Short machine-readable project identity and discovery pointers.
+- [Sitemap](https://afterlife.github.io/sitemap.xml): Canonical indexable website URL.
+- [Robots policy](https://afterlife.github.io/robots.txt): Search and crawler preferences.
+
+## Optional
+- [Content guide](https://afterlife.github.io/CONTENT_GUIDE.txt): Approved descriptions, links, and download wording.
+- [Website structure](https://afterlife.github.io/WEBSITE_STRUCTURE.txt): Page and package map.
+- [Change log](https://afterlife.github.io/CHANGELOG.txt): Website package history.

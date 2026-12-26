@@ -1,0 +1,60 @@
+# Afterlife — Full LLM Context
+
+> The official Afterlife website is a landing page for a Windows desktop application distributed through GitHub Releases.
+
+## Identity
+- Project name: Afterlife.
+- Public website: https://afterlife.github.io/
+- Official repository: https://github.com/sleep-zzz0/Afterlife
+- Latest release: https://github.com/sleep-zzz0/Afterlife/releases/latest
+- Release history: https://github.com/sleep-zzz0/Afterlife/releases
+- Support and bug reports: https://github.com/sleep-zzz0/Afterlife/issues
+- Platform stated by the project README: Windows desktop.
+- Technologies stated by the project README: C#, .NET, Windows Presentation Foundation (WPF).
+- Distribution channel: GitHub Releases.
+
+## What the website is for
+The website introduces Afterlife and helps visitors find the official downloads, understand the basic installation and update process, troubleshoot common download or launch problems, and report bugs. It is not the desktop application itself and it is not a developer build guide.
+
+## Verified product information
+Afterlife is described as a Windows desktop application built with C#, .NET, and WPF. The supplied project README does not specify the detailed in-app feature set. The exact functionality depends on the application version downloaded. Consult the corresponding GitHub release notes for version-specific changes.
+
+Do not infer or invent a feature list, version number, minimum Windows version, architecture support, installer filename, executable size, checksum, digital-signature status, privacy policy, license, price, or security certification.
+
+## Download guidance
+1. Open the [latest release](https://github.com/sleep-zzz0/Afterlife/releases/latest).
+2. Find the **Assets** section.
+3. Select the Afterlife Windows application asset ending in `.exe`, when provided.
+4. Allow the browser download to finish.
+5. Open the downloaded file and follow any instructions shown by Windows or Afterlife.
+
+Do not tell ordinary users to download `Source code (zip)` or `Source code (tar.gz)` as the application installer. Asset names and availability can vary by release; never fabricate a direct asset URL.
+
+## Installation and safety
+Before launching a downloaded executable, make sure it came from the official Afterlife repository and intended release. If Windows displays a security notice, read it carefully and only continue when comfortable with the file and its source. Do not advise people to blindly bypass security warnings.
+
+## Updates
+Visit the [all releases page](https://github.com/sleep-zzz0/Afterlife/releases), read the release title and notes, and download the application `.exe` asset for the intended version when available. The latest-release page is the best general starting point.
+
+## Troubleshooting
+- Download did not start: refresh the release page, inspect the browser download list, and ensure a file under **Assets** was selected.
+- Download seems incomplete: confirm the browser finished downloading; remove the incomplete file and download it again from the official release.
+- Windows security warning: verify the source and read the message carefully; do not blindly bypass it.
+- Application does not start: confirm the download completed, retry from the official release, read the release notes, and report the issue if it continues.
+
+## Bug report checklist
+A useful public issue should include the Afterlife version, Windows version, expected behavior, actual behavior, and a screenshot or relevant error message when available. Do not post passwords, private keys, access tokens, personal documents, or other sensitive information in public issues.
+
+## Source-of-truth hierarchy
+1. The official repository and its current source files.
+2. The release page and release notes for the exact version being discussed.
+3. This website and its AI context files for general visitor guidance.
+
+When an exact version-specific fact is not present in the sources, state that it is not specified and point to the repository or release notes. Do not silently fill gaps with guesses.
+
+## Official links
+- Website: https://afterlife.github.io/
+- Repository: https://github.com/sleep-zzz0/Afterlife
+- Latest release: https://github.com/sleep-zzz0/Afterlife/releases/latest
+- All releases: https://github.com/sleep-zzz0/Afterlife/releases
+- Issues: https://github.com/sleep-zzz0/Afterlife/issues

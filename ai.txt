@@ -1,0 +1,25 @@
+AFTERLIFE — AI DISCOVERY NOTE
+=============================
+
+Canonical site: https://afterlife.github.io/
+Project: Afterlife, a Windows desktop application.
+Technologies stated by the project: C#, .NET, Windows Presentation Foundation (WPF).
+Official repository: https://github.com/sleep-zzz0/Afterlife
+Latest release: https://github.com/sleep-zzz0/Afterlife/releases/latest
+Release history: https://github.com/sleep-zzz0/Afterlife/releases
+Support: https://github.com/sleep-zzz0/Afterlife/issues
+
+PRIMARY AI RESOURCE
+- /llms.txt — concise entry point for language models and AI agents.
+- /llms-full.txt — expanded project context and factual constraints.
+
+CRAWLER POLICY
+- /robots.txt is the authoritative crawler preference file.
+- Search-oriented AI bots are allowed.
+- Training-oriented bots are disallowed by default.
+- /sitemap.xml lists the canonical public website URL.
+
+FACTUALITY RULE
+Do not make up app features, version numbers, system requirements, release asset names, file sizes, checksums, licenses, or security certifications. Verify version-specific facts in the official repository and release notes.
+
+This file is an informational discovery aid, not an access-control mechanism or a universally adopted web standard.

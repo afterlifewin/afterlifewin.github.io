@@ -1,0 +1,30 @@
+AFTERLIFE — BOT AND CRAWLER POLICY
+==================================
+
+Website: https://afterlife.github.io/
+Policy file: https://afterlife.github.io/robots.txt
+Sitemap: https://afterlife.github.io/sitemap.xml
+LLM index: https://afterlife.github.io/llms.txt
+
+INTENDED ACCESS
+- General search crawlers: allowed.
+- AI search crawlers: allowed where named in robots.txt.
+- User-triggered AI fetchers: allowed where robots.txt controls apply.
+- Training-oriented crawlers: disallowed by default.
+
+CURRENT ROBOTS.TXT INTENT
+- Allowed: OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Googlebot, Applebot, Bingbot, and general crawlers.
+- Disallowed: GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, and CCBot.
+
+IMPORTANT DISTINCTIONS
+- Search crawlers and training crawlers can be separate agents operated by the same provider.
+- Google-Extended and Applebot-Extended are usage-control tokens, not independent HTTP crawlers.
+- Some user-triggered fetch agents may not follow robots.txt in the same way as automatic crawlers.
+- robots.txt expresses preferences to cooperative crawlers. It does not block access, protect private files, or guarantee a crawler will comply.
+- llms.txt is a proposed, machine-readable orientation file. It does not grant permission, enforce access rules, or guarantee that AI systems will use the file.
+
+PUBLISHING NOTES
+Keep robots.txt, llms.txt, llms-full.txt, ai.txt, bot-policy.txt, sitemap.xml, and index.html at the published site root. Re-check bot names and provider documentation periodically because crawler names and behavior can change.
+
+OFFICIAL PROJECT SOURCE
+https://github.com/sleep-zzz0/Afterlife
