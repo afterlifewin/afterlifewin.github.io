@@ -1,0 +1,21 @@
+AFTERLIFE WEBSITE — PACKAGE CHANGELOG
+=====================================
+
+REBUILD 1.0.0
+- Rebuilt the website as one self-contained index.html file.
+- Embedded all CSS in the HTML document.
+- Embedded all JavaScript in the HTML document.
+- Removed dependencies on separate CSS, JavaScript, icon, font, and image files.
+- Added responsive desktop, tablet, and mobile layouts.
+- Added dark and light themes with remembered preference where browser storage is available.
+- Added mobile navigation, reading progress, active navigation hint, scroll reveal, and back-to-top control.
+- Added project overview, project highlights, download guidance, installation steps, release/update guidance, FAQ, troubleshooting, bug reporting, safety guidance, and footer links.
+- Added optional GitHub latest-release metadata lookup with a fallback state. The official release links work independently of the API lookup.
+- Added accessibility features including skip link, keyboard focus, semantic landmarks, labels, and reduced-motion support.
+- Added plain-text AI context, agent instructions, structure map, and content guide.
+
+CONTENT LIMITATIONS
+This website intentionally does not claim undocumented application features, specific system requirements, exact executable filenames, file sizes, checksums, code-signing status, or version numbers. Confirm those details in the actual repository and the corresponding release notes.
+
+DEPLOYMENT
+For GitHub Pages, place index.html at the root of the published site/repository source. The .txt files are included as AI/project documentation and are not required for the page to render.

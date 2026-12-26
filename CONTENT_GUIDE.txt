@@ -1,0 +1,57 @@
+AFTERLIFE WEBSITE — APPROVED CONTENT & LINK GUIDE
+=================================================
+
+PROJECT DESCRIPTION
+Preferred: “Afterlife is a Windows desktop application built with C#, .NET, and Windows Presentation Foundation (WPF).”
+Do not describe it as a web app, browser extension, game, Linux application, or cross-platform app unless the project owner provides verified updated information.
+
+APP FUNCTIONALITY
+Use cautious language. The README does not describe detailed in-app functionality. It states that exact functionality depends on the application version. Do not invent feature lists.
+
+APPROVED PROJECT HIGHLIGHTS
+- Windows desktop application.
+- Desktop-focused experience.
+- Built with C#, .NET, and WPF.
+- Published downloadable releases.
+- Release history available on GitHub.
+- Community feedback through GitHub Issues.
+- User-first information for downloading and getting started.
+
+OFFICIAL LINKS
+- Website: https://afterlife.github.io/
+- Repository: https://github.com/sleep-zzz0/Afterlife
+- Latest release: https://github.com/sleep-zzz0/Afterlife/releases/latest
+- All releases: https://github.com/sleep-zzz0/Afterlife/releases
+- Issues/support: https://github.com/sleep-zzz0/Afterlife/issues
+- Latest-release API (optional metadata only): https://api.github.com/repos/sleep-zzz0/Afterlife/releases/latest
+
+DOWNLOAD INSTRUCTIONS
+1. Open the latest release page.
+2. Scroll to Assets.
+3. Find the Afterlife Windows application file ending in .exe, if provided.
+4. Download the .exe file.
+5. Open the downloaded file and follow any instructions shown by Windows or Afterlife.
+Do not instruct ordinary users to download Source code (zip) or Source code (tar.gz) as the application installer.
+
+UPDATES
+1. Visit the releases page.
+2. Review release titles and notes.
+3. Open the intended version.
+4. Download its application .exe asset, when available.
+
+TROUBLESHOOTING TOPICS
+- Download did not start: refresh, inspect browser download list, confirm an Assets file was selected.
+- Incomplete file: confirm download completion; remove incomplete file and download again from official release.
+- Windows security warning: verify source and carefully read the warning; do not blindly bypass it.
+- App does not start: confirm download, download again from official release, review release notes, and open an issue if needed.
+
+BUG REPORT CHECKLIST
+- Afterlife version.
+- Windows version.
+- Expected behavior.
+- Actual behavior.
+- Screenshot or relevant error message, if available.
+Do not ask users to post passwords, private keys, personal documents, or other sensitive data.
+
+TERMINOLOGY
+Use “release”, “Assets section”, “application .exe”, “repository”, and “GitHub Issues”. Explain technical terms plainly.

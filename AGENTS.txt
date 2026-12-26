@@ -1,0 +1,60 @@
+INSTRUCTIONS FOR AI CODING AGENTS — AFTERLIFE WEBSITE
+======================================================
+
+1. FILE FORMAT AND ARCHITECTURE
+- Treat index.html as the complete website.
+- Keep all CSS inside the document's <style> element.
+- Keep all JavaScript inside the document's final <script> element.
+- Do not add separate .css or .js files unless the owner explicitly changes this requirement.
+- Do not add images, fonts, frameworks, package managers, build tools, or runtime dependencies by default.
+- Preserve valid semantic HTML5 and responsive behavior.
+
+2. PROJECT FACTS
+- Afterlife is a Windows desktop application.
+- The supplied project README identifies C#, .NET, and WPF as its technologies.
+- GitHub repository: sleep-zzz0/Afterlife.
+- Official distribution is through GitHub Releases.
+- Help and bug reports are handled through GitHub Issues.
+- Do not claim this site is the desktop app.
+- Do not make up app functionality, feature names, version numbers, Windows requirements, licensing, privacy policy, or security certifications.
+
+3. VISUAL DIRECTION
+- Preserve the dark, premium, space-inspired visual identity: near-black/plum backgrounds, purple and blue gradients, subtle stars/glows, glass-like surfaces, generous spacing, and rounded cards.
+- Keep the website polished on desktop, tablet, and mobile.
+- Retain the optional light theme and accessible theme toggle.
+- Avoid excessive animation. Respect prefers-reduced-motion.
+- Maintain readable text contrast and visible keyboard focus indicators.
+
+4. FUNCTIONAL EXPECTATIONS
+- Main navigation anchors must work.
+- Mobile menu must open, close, and close after selecting a link.
+- Theme toggle must work, with localStorage failure handled safely.
+- Scroll progress and back-to-top controls must work.
+- FAQ accordions must remain keyboard-operable.
+- Latest release metadata is optional. If GitHub API lookup fails, all official release links must still work and the fallback message must be understandable.
+- External links opened in a new tab must use rel="noopener noreferrer".
+- Do not make a button appear functional if it has no action.
+
+5. ACCESSIBILITY
+- Use a single primary <main> landmark and a logical heading hierarchy.
+- Keep the skip link, meaningful labels, focus styles, useful link text, and aria attributes.
+- Do not use color as the only indicator of meaning.
+- Keep decorative visuals hidden from assistive technology where appropriate.
+- Do not remove native keyboard behavior from links, buttons, or details/summary.
+
+6. EDITING RULES
+- When changing content, update only claims supported by the repository or release notes.
+- Do not silently invent unknown facts. Mark unknown values as unavailable or link to the authoritative source.
+- Preserve the four primary official destinations: repository, latest release, all releases, and issues.
+- Keep HTML, CSS, and JavaScript in the one index.html file.
+- Avoid inline event attributes such as onclick; use the existing script pattern.
+- Keep code reasonably commented and organized by sections.
+
+7. VALIDATION BEFORE DELIVERY
+- Confirm there is only one .html site file and the AI instruction files are plain .txt files.
+- Check that all CSS/JS remains embedded in index.html.
+- Verify there are no references to missing local .css/.js/image/font assets.
+- Check all official GitHub URLs and in-page anchor targets.
+- Test the page at narrow mobile widths and wide desktop widths.
+- Check browser console for JavaScript errors.
+- Verify prefers-reduced-motion behavior and keyboard navigation.

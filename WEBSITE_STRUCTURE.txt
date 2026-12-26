@@ -1,0 +1,41 @@
+AFTERLIFE WEBSITE — STRUCTURE MAP
+=================================
+
+PACKAGE CONTENTS
+- index.html: complete self-contained website (HTML + embedded CSS + embedded JavaScript).
+- AI_CONTEXT.txt: project facts, purpose, source-of-truth rules, and content constraints for AI.
+- AGENTS.txt: implementation and coding-agent instructions.
+- WEBSITE_STRUCTURE.txt: this page and package map.
+- CONTENT_GUIDE.txt: approved content, links, and terminology.
+- CHANGELOG.txt: current package summary and future update notes.
+
+INDEX.HTML SECTION ORDER
+1. Document metadata, SEO tags, and inline favicon.
+2. Inline CSS variables, typography, components, responsive rules, and reduced-motion support.
+3. Sticky header, brand identity, main navigation, theme toggle, and mobile menu.
+4. Hero section with decorative desktop-window illustration.
+5. Technology strip: Windows, C#, .NET, WPF, GitHub.
+6. Discover section: six project highlights.
+7. About panel and user-first orientation.
+8. Download panel and optional live GitHub latest-release metadata.
+9. Installation steps.
+10. Download asset guide.
+11. Release/update guide.
+12. FAQ.
+13. Troubleshooting.
+14. Bug report and feedback guidance.
+15. Download safety reminder.
+16. Closing call-to-action.
+17. Footer with official project links.
+18. Inline JavaScript interaction layer.
+
+DESIGN SYSTEM
+- Default theme: dark.
+- Optional theme: light.
+- Core palette: deep plum/near-black, violet, lavender, blue, muted gray.
+- Components: buttons, feature cards, release panel, step cards, FAQ details, safety callout, footer.
+- Layout: centered max-width content, responsive grids, flexible hero, mobile navigation.
+- Motion: subtle hover, scroll reveal, floating illustration. Reduced motion is respected.
+
+NO LOCAL ASSET DEPENDENCIES
+The page uses inline SVG and CSS-generated decorative elements. It does not require separate asset, styles, scripts, or font directories.

@@ -1,0 +1,40 @@
+AFTERLIFE WEBSITE — AI CONTEXT
+================================
+
+PROJECT IDENTITY
+- Public website: https://afterlife.github.io/
+- Main repository: https://github.com/sleep-zzz0/Afterlife
+- Latest releases: https://github.com/sleep-zzz0/Afterlife/releases/latest
+- All releases: https://github.com/sleep-zzz0/Afterlife/releases
+- Issues/support: https://github.com/sleep-zzz0/Afterlife/issues
+- Product: Afterlife, a Windows desktop application.
+- Technologies stated by the project: C#, .NET, Windows Presentation Foundation (WPF).
+- Distribution: GitHub Releases.
+
+PURPOSE OF THIS WEBSITE
+This is the public-facing information and download website for people who want to discover, download, install, update, or get help with a published Afterlife release. It is not the application itself and it does not provide build instructions.
+
+SOURCE-OF-TRUTH RULE
+Use the Afterlife repository and its release notes as the authoritative source for actual app capabilities, versions, features, system requirements, and release assets. Do not invent application functions, screenshots, minimum Windows versions, file sizes, checksums, signing status, support promises, or compatibility statements. The README explicitly says that exact functionality depends on the downloaded application version.
+
+DOWNLOAD RULES
+- Direct users to the official GitHub Releases pages.
+- Recommend the published Windows application asset ending in .exe when one is available.
+- Do not tell ordinary users to download source-code archives to install the application.
+- Do not fabricate a filename or asset URL. Asset filenames can vary by release.
+- The HTML may request latest-release metadata from GitHub's public API to display a tag/date/asset count. This is optional and may fail due to network access, API limits, or browser policy. Canonical GitHub links must remain visible and usable regardless.
+
+SAFETY AND SUPPORT
+- Encourage users to verify that files come from the official repository.
+- Tell users to read Windows security notices carefully; never advise blindly bypassing warnings.
+- Public bug reports should include Afterlife version, Windows version, expected behavior, actual behavior, and a screenshot/error message when available.
+- Remind users not to post passwords, private keys, tokens, personal documents, or other sensitive information in public issues.
+
+LANGUAGE AND TONE
+The website's visitor-facing copy is English, matching the supplied README's language. Keep it welcoming, clear, practical, and calm. Avoid inflated marketing claims.
+
+CURRENT WEBSITE BUILD
+- Main deliverable: index.html.
+- The website is intentionally self-contained: CSS and JavaScript are embedded in index.html.
+- No external framework, font, CSS, JavaScript file, or image asset is required.
+- This package also includes plain-text AI guidance files.

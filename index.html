@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090711" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Discover Afterlife — a Windows desktop application. Explore the project, download published releases, learn how to install and update, and get support." />
+  <meta name="keywords" content="Afterlife, Windows desktop, C#, .NET, WPF, application, GitHub Releases" />
+  <meta name="author" content="Afterlife Project" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Afterlife — A Windows Desktop Experience" />
+  <meta property="og:description" content="Discover Afterlife. Download. Launch. Enjoy." />
+  <meta property="og:url" content="https://afterlife.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <title>Afterlife — A Windows Desktop Experience</title>
+  <link rel="canonical" href="https://afterlife.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23c4a7ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23150d27'/%3E%3Cpath d='M32 8 38 25 56 32 38 39 32 56 25 39 8 32 25 25Z' fill='url(%23g)'/%3E%3Ccircle cx='47' cy='15' r='3' fill='white'/%3E%3C/svg%3E" />
+  <style>
+    /* =====================================================================
+       AFTERLIFE — SINGLE-FILE WEBSITE
+       All presentation rules live in this document. No external framework,
+       stylesheet, font, icon package, or JavaScript bundle is required.
+       ===================================================================== */
+
+    :root {
+      color-scheme: dark;
+      --bg: #090711;
+      --bg-soft: #100b1c;
+      --surface: rgba(24, 17, 40, .72);
+      --surface-solid: #171126;
+      --surface-raised: #201733;
+      --surface-hover: #291d43;
+      --text: #f6f1ff;
+      --text-soft: #c5bad8;
+      --muted: #8f83a5;
+      --line: rgba(210, 190, 255, .13);
+      --line-strong: rgba(210, 190, 255, .23);
+      --purple: #a78bfa;
+      --purple-bright: #c4b5fd;
+      --purple-deep: #7c3aed;
+      --blue: #60a5fa;
+      --green: #4ade80;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .38);
+      --shadow-soft: 0 12px 42px rgba(0, 0, 0, .22);
+      --radius-sm: 12px;
+      --radius: 20px;
+      --radius-lg: 30px;
+      --max: 1180px;
+      --nav-height: 82px;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8f6fc;
+      --bg-soft: #f0ebfa;
+      --surface: rgba(255, 255, 255, .82);
+      --surface-solid: #ffffff;
+      --surface-raised: #f3effa;
+      --surface-hover: #ebe3fa;
+      --text: #21172f;
+      --text-soft: #594d6b;
+      --muted: #776b88;
+      --line: rgba(83, 55, 125, .12);
+      --line-strong: rgba(83, 55, 125, .22);
+      --purple: #7c3aed;
+      --purple-bright: #6d28d9;
+      --purple-deep: #6d28d9;
+      --blue: #2563eb;
+      --green: #15803d;
+      --red: #e11d48;
+      --amber: #b45309;
+      --shadow: 0 24px 80px rgba(48, 28, 83, .12);
+      --shadow-soft: 0 12px 42px rgba(48, 28, 83, .09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      letter-spacing: -.012em;
+      overflow-x: hidden;
+      transition: background .3s ease, color .3s ease;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(124, 58, 237, .19), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(59, 130, 246, .11), transparent 28%),
+        radial-gradient(ellipse at 50% 95%, rgba(124, 58, 237, .11), transparent 35%);
+    }
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      opacity: .18;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    ::selection { color: #fff; background: #7c3aed; }
+    :focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; border-radius: 6px; }
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 9999;
+      padding: 10px 16px; border-radius: 10px; background: var(--text); color: var(--bg);
+      transform: translateY(-160%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .section { position: relative; padding: 112px 0; }
+    .section-tight { padding: 78px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--purple-bright); font-size: .76rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .17em;
+    }
+    .eyebrow::before { width: 22px; height: 1px; content: ""; background: currentColor; }
+    .section-heading { max-width: 720px; margin: 0 0 46px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-heading.center .eyebrow { justify-content: center; }
+    .section-heading h2 {
+      margin: 15px 0 14px; font-size: clamp(2.1rem, 4.7vw, 3.65rem);
+      line-height: 1.08; letter-spacing: -.055em; font-weight: 800;
+    }
+    .section-heading p { max-width: 620px; margin: 0; color: var(--text-soft); font-size: 1.04rem; }
+    .section-heading.center p { margin-inline: auto; }
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(110deg, #e9d5ff 4%, #a78bfa 45%, #60a5fa 100%);
+      background-clip: text; -webkit-background-clip: text;
+    }
+    html[data-theme="light"] .gradient-text { background-image: linear-gradient(110deg, #7c3aed, #5b21b6 50%, #2563eb); }
+    .muted { color: var(--muted); }
+    .small { font-size: .88rem; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+
+    /* Top navigation */
+    .progress-track { position: fixed; inset: 0 0 auto; z-index: 1200; height: 3px; background: transparent; }
+    .progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #7c3aed, #60a5fa); box-shadow: 0 0 14px rgba(167, 139, 250, .7); }
+    .site-header {
+      position: sticky; top: 0; z-index: 1000; height: var(--nav-height);
+      border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease, height .25s ease;
+    }
+    .site-header.scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px); border-color: var(--line); }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+    .brand-mark {
+      position: relative; display: grid; place-items: center; width: 42px; height: 42px;
+      border: 1px solid rgba(196, 181, 253, .3); border-radius: 14px;
+      background: linear-gradient(145deg, rgba(167, 139, 250, .25), rgba(124, 58, 237, .1));
+      box-shadow: inset 0 1px rgba(255,255,255,.12), 0 8px 28px rgba(124,58,237,.18);
+    }
+    .brand-mark svg { width: 25px; height: 25px; color: var(--purple-bright); }
+    .brand-name { font-size: 1.05rem; font-weight: 850; letter-spacing: .09em; }
+    .brand-name span { display: block; margin-top: -5px; color: var(--muted); font-size: .56rem; font-weight: 700; letter-spacing: .21em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 30px); margin-left: auto; }
+    .nav-links a { color: var(--text-soft); font-size: .88rem; font-weight: 650; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .menu-toggle {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border: 1px solid var(--line); border-radius: 13px; background: var(--surface); cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .icon-button:hover, .menu-toggle:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--surface-hover); }
+    .icon-button svg, .menu-toggle svg { width: 18px; height: 18px; }
+    .menu-toggle { display: none; }
+
+    /* Reusable controls */
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 20px; border: 1px solid transparent; border-radius: 14px;
+      font-size: .91rem; font-weight: 780; letter-spacing: -.01em; cursor: pointer;
+      transition: transform .2s var(--ease), box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button:active { transform: translateY(-1px) scale(.99); }
+    .button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .button-primary {
+      color: #fff; background: linear-gradient(115deg, #8b5cf6, #6d28d9 70%, #5b21b6);
+      box-shadow: 0 10px 32px rgba(124, 58, 237, .32), inset 0 1px rgba(255,255,255,.22);
+    }
+    .button-primary:hover { box-shadow: 0 15px 40px rgba(124, 58, 237, .43), inset 0 1px rgba(255,255,255,.25); }
+    .button-secondary { color: var(--text); background: var(--surface); border-color: var(--line-strong); }
+    .button-secondary:hover { background: var(--surface-hover); border-color: rgba(167,139,250,.45); }
+    .button-quiet { min-height: 42px; padding-inline: 14px; color: var(--text-soft); background: transparent; border-color: var(--line); }
+    .button-small { min-height: 40px; padding-inline: 15px; border-radius: 12px; font-size: .84rem; }
+    .button-block { width: 100%; }
+    .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+    /* Hero */
+    .hero { min-height: min(820px, calc(100svh - 70px)); display: flex; align-items: center; padding: 72px 0 100px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, .94fr) minmax(430px, 1.06fr); align-items: center; gap: 42px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .announcement {
+      width: fit-content; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 25px;
+      padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: 99px;
+      background: var(--surface); color: var(--text-soft); font-size: .77rem; font-weight: 700;
+    }
+    .announcement .new { padding: 3px 8px; border-radius: 99px; background: rgba(124,58,237,.2); color: var(--purple-bright); font-size: .68rem; letter-spacing: .08em; }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px color-mix(in srgb, var(--green) 15%, transparent); }
+    .hero h1 { max-width: 650px; margin: 0; font-size: clamp(3.45rem, 7.1vw, 6.3rem); line-height: .99; letter-spacing: -.075em; font-weight: 900; }
+    .hero h1 .line-two { display: block; margin-top: 8px; }
+    .hero-description { max-width: 555px; margin: 27px 0 30px; color: var(--text-soft); font-size: clamp(1rem, 1.5vw, 1.14rem); line-height: 1.8; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 20px; color: var(--muted); font-size: .78rem; }
+    .hero-note svg { width: 15px; height: 15px; color: var(--green); }
+    .hero-visual { position: relative; min-height: 530px; display: grid; place-items: center; perspective: 1200px; }
+    .orbital { position: absolute; width: 470px; height: 470px; border: 1px solid rgba(167,139,250,.15); border-radius: 50%; transform: rotate(-24deg) scaleY(.56); }
+    .orbital::before, .orbital::after { position: absolute; content: ""; border: 1px solid rgba(167,139,250,.12); border-radius: 50%; inset: 34px; }
+    .orbital::after { inset: 82px; }
+    .orbital-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #c4b5fd; box-shadow: 0 0 22px #a78bfa; }
+    .orbital-dot.one { top: 21%; left: 10%; }
+    .orbital-dot.two { right: 9%; bottom: 22%; width: 7px; height: 7px; background: #60a5fa; }
+    .hero-glow { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: rgba(124,58,237,.25); filter: blur(85px); }
+    .app-window {
+      position: relative; z-index: 1; width: min(100%, 530px); overflow: hidden;
+      border: 1px solid rgba(206, 186, 255, .23); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(30,22,48,.95), rgba(13,10,23,.96));
+      box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 70px rgba(124,58,237,.14), inset 0 1px rgba(255,255,255,.1);
+      transform: rotateY(-9deg) rotateX(4deg) rotateZ(1deg);
+      animation: window-float 8s ease-in-out infinite;
+    }
+    .window-top { height: 48px; display: flex; align-items: center; gap: 7px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+    .window-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b5b80; }
+    .window-dot:nth-child(1) { background: #f87171; }
+    .window-dot:nth-child(2) { background: #fbbf24; }
+    .window-dot:nth-child(3) { background: #4ade80; }
+    .window-title { margin: 0 auto; padding-right: 42px; color: #a79ab8; font-size: .68rem; letter-spacing: .08em; }
+    .window-content { min-height: 337px; display: grid; grid-template-columns: 128px 1fr; }
+    .window-sidebar { padding: 20px 12px; border-right: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.018); }
+    .window-logo { display: flex; align-items: center; gap: 8px; margin: 0 0 26px 5px; color: #eee6ff; font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
+    .window-logo-mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; color: #fff; background: linear-gradient(135deg,#a78bfa,#6d28d9); }
+    .window-nav-item { display: flex; align-items: center; gap: 8px; margin: 5px 0; padding: 8px 9px; border-radius: 8px; color: #9285a7; font-size: .65rem; }
+    .window-nav-item.active { color: #e9ddff; background: rgba(139,92,246,.19); }
+    .window-nav-item i { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 2px; }
+    .window-main { padding: 26px 25px; }
+    .window-kicker { color: #a78bfa; font-size: .57rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .window-main h3 { margin: 7px 0 5px; color: #f5f0ff; font-size: 1.35rem; letter-spacing: -.05em; }
+    .window-main p { margin: 0; color: #9588a9; font-size: .66rem; }
+    .window-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+    .window-card { min-height: 89px; padding: 12px; border: 1px solid rgba(196,181,253,.12); border-radius: 11px; background: rgba(255,255,255,.035); }
+    .window-card-icon { display: grid; place-items: center; width: 25px; height: 25px; margin-bottom: 8px; border-radius: 8px; color: #d8c8ff; background: rgba(139,92,246,.2); }
+    .window-card strong { display: block; color: #ded4ed; font-size: .65rem; }
+    .window-card small { color: #8f829f; font-size: .53rem; }
+    .window-status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; padding: 10px 12px; border: 1px solid rgba(74,222,128,.15); border-radius: 10px; background: rgba(74,222,128,.055); color: #9bbda6; font-size: .59rem; }
+    .window-status span { display: inline-flex; align-items: center; gap: 6px; }
+    .window-status b { color: #86efac; font-weight: 700; }
+    .float-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid var(--line-strong); border-radius: 15px; background: color-mix(in srgb, var(--surface-solid) 86%, transparent); box-shadow: var(--shadow-soft); backdrop-filter: blur(14px); }
+    .float-chip.top { top: 55px; right: -6px; animation: chip-float 7s ease-in-out infinite; }
+    .float-chip.bottom { bottom: 48px; left: -20px; animation: chip-float 8s ease-in-out infinite reverse; }
+    .float-chip .chip-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: var(--purple-bright); background: rgba(124,58,237,.18); }
+    .float-chip strong { display: block; font-size: .77rem; }
+    .float-chip small { display: block; color: var(--muted); font-size: .65rem; }
+    @keyframes window-float { 0%,100% { transform: rotateY(-9deg) rotateX(4deg) rotateZ(1deg) translateY(0); } 50% { transform: rotateY(-7deg) rotateX(2deg) rotateZ(1deg) translateY(-12px); } }
+    @keyframes chip-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    .hero-bottom { position: absolute; right: 0; bottom: 25px; left: 0; }
+    .hero-meta { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .75rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--purple); }
+
+    /* Project facts / technology strip */
+    .tech-strip { position: relative; z-index: 3; padding: 25px 0; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); backdrop-filter: blur(12px); }
+    .tech-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .tech-label { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .tech-items { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: clamp(16px, 3vw, 38px); }
+    .tech-item { display: inline-flex; align-items: center; gap: 9px; color: var(--text-soft); font-size: .84rem; font-weight: 750; }
+    .tech-item svg { width: 19px; height: 19px; color: var(--purple); }
+
+    /* Highlights */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature-card {
+      position: relative; min-height: 230px; padding: 28px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      box-shadow: inset 0 1px rgba(255,255,255,.035); transition: transform .25s var(--ease), border-color .25s ease, background .25s ease;
+    }
+    .feature-card::after { position: absolute; right: -55px; bottom: -85px; width: 180px; height: 180px; border-radius: 50%; content: ""; background: rgba(124,58,237,.08); filter: blur(12px); transition: transform .35s ease; }
+    .feature-card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.4); background: var(--surface-solid); }
+    .feature-card:hover::after { transform: scale(1.4); }
+    .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 23px; border: 1px solid rgba(167,139,250,.2); border-radius: 15px; color: var(--purple-bright); background: rgba(124,58,237,.13); }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .feature-card h3 { margin: 0 0 9px; font-size: 1.08rem; letter-spacing: -.03em; }
+    .feature-card p { max-width: 310px; margin: 0; color: var(--text-soft); font-size: .88rem; line-height: 1.75; }
+    .feature-number { position: absolute; top: 25px; right: 27px; color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+
+    /* About feature panel */
+    .about-panel { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-soft); }
+    .about-art { position: relative; min-height: 410px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 45%, rgba(124,58,237,.26), transparent 56%), linear-gradient(145deg, rgba(124,58,237,.12), rgba(59,130,246,.04)); }
+    .about-art::before, .about-art::after { position: absolute; width: 310px; height: 310px; border: 1px solid rgba(196,181,253,.16); border-radius: 50%; content: ""; transform: scaleY(.48) rotate(-30deg); }
+    .about-art::after { width: 230px; height: 230px; }
+    .about-symbol { position: relative; z-index: 1; display: grid; place-items: center; width: 150px; height: 150px; border: 1px solid rgba(221,206,255,.35); border-radius: 44px; background: linear-gradient(145deg, rgba(167,139,250,.32), rgba(76,29,149,.45)); box-shadow: 0 25px 65px rgba(76,29,149,.32), inset 0 1px rgba(255,255,255,.24); transform: rotate(-8deg); }
+    .about-symbol svg { width: 82px; height: 82px; color: #eee6ff; filter: drop-shadow(0 0 18px rgba(196,181,253,.55)); }
+    .about-content { padding: clamp(30px, 5vw, 62px); align-self: center; }
+    .about-content h2 { margin: 14px 0 17px; font-size: clamp(2rem, 3.7vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+    .about-content > p { margin: 0; color: var(--text-soft); font-size: .97rem; }
+    .about-points { display: grid; gap: 13px; margin: 27px 0 0; padding: 0; list-style: none; }
+    .about-points li { display: flex; align-items: flex-start; gap: 11px; color: var(--text-soft); font-size: .88rem; }
+    .about-points svg { width: 17px; height: 17px; margin-top: 3px; flex: 0 0 auto; color: var(--green); }
+
+    /* Download */
+    .download-section { overflow: hidden; }
+    .download-section::before { position: absolute; top: 15%; left: 50%; width: 780px; height: 440px; content: ""; border-radius: 50%; background: rgba(124,58,237,.12); filter: blur(100px); transform: translateX(-50%); pointer-events: none; }
+    .download-card {
+      position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: center;
+      padding: clamp(28px, 5vw, 58px); border: 1px solid rgba(167,139,250,.26); border-radius: var(--radius-lg);
+      background: linear-gradient(125deg, rgba(48,31,78,.82), rgba(19,15,31,.9) 60%, rgba(24,29,52,.78));
+      box-shadow: 0 30px 90px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.09);
+    }
+    html[data-theme="light"] .download-card { background: linear-gradient(125deg, #f2eaff, #fff 60%, #edf3ff); }
+    .download-copy h2 { max-width: 600px; margin: 15px 0 13px; font-size: clamp(2.15rem, 4.5vw, 3.7rem); line-height: 1.04; letter-spacing: -.06em; }
+    .download-copy p { max-width: 570px; margin: 0; color: var(--text-soft); }
+    .download-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .release-panel { padding: 24px; border: 1px solid var(--line-strong); border-radius: 19px; background: color-mix(in srgb, var(--bg) 52%, transparent); }
+    .release-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .release-label { color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .release-badge { padding: 5px 9px; border: 1px solid rgba(74,222,128,.2); border-radius: 99px; color: var(--green); background: rgba(74,222,128,.08); font-size: .65rem; font-weight: 800; letter-spacing: .07em; }
+    .release-version { margin: 18px 0 3px; font-size: 2rem; font-weight: 850; letter-spacing: -.055em; }
+    .release-date { color: var(--muted); font-size: .76rem; }
+    .release-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 23px; color: var(--text-soft); font-size: .77rem; }
+    .release-bottom span { display: inline-flex; align-items: center; gap: 7px; }
+    .release-bottom svg { width: 15px; height: 15px; color: var(--purple); }
+    .release-state { min-height: 20px; margin-top: 12px; color: var(--muted); font-size: .7rem; }
+    .download-note { display: flex; align-items: flex-start; gap: 10px; max-width: 800px; margin: 24px auto 0; color: var(--muted); font-size: .78rem; }
+    .download-note svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; color: var(--amber); }
+
+    /* Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; counter-reset: install; }
+    .step-card { position: relative; min-height: 210px; padding: 23px 19px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); counter-increment: install; }
+    .step-card::before { display: grid; place-items: center; width: 37px; height: 37px; margin-bottom: 22px; border: 1px solid rgba(167,139,250,.25); border-radius: 12px; content: counter(install, decimal-leading-zero); color: var(--purple-bright); background: rgba(124,58,237,.13); font-size: .72rem; font-weight: 850; }
+    .step-card:not(:last-child)::after { position: absolute; top: 41px; right: -14px; z-index: 2; width: 14px; height: 1px; content: ""; background: var(--line-strong); }
+    .step-card h3 { margin: 0 0 8px; font-size: .98rem; }
+    .step-card p { margin: 0; color: var(--text-soft); font-size: .79rem; line-height: 1.7; }
+    .step-card p a { color: var(--purple-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Release guide / file picker */
+    .file-guide { display: grid; grid-template-columns: .85fr 1.15fr; gap: 25px; align-items: stretch; }
+    .file-guide-intro { padding: 34px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .file-guide-intro h3 { margin: 13px 0 10px; font-size: 1.55rem; letter-spacing: -.045em; }
+    .file-guide-intro p { margin: 0; color: var(--text-soft); font-size: .9rem; }
+    .file-guide-visual { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-solid); box-shadow: var(--shadow-soft); }
+    .fake-browser { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); }
+    .fake-browser-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
+    .fake-browser-bar .address { flex: 1; margin-left: 8px; padding: 5px 10px; border-radius: 6px; background: var(--surface); }
+    .fake-release { padding: 19px; }
+    .fake-release h4 { margin: 0 0 5px; font-size: .95rem; }
+    .fake-release p { margin: 0 0 15px; color: var(--muted); font-size: .7rem; }
+    .fake-assets { padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .fake-assets-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: .74rem; font-weight: 800; }
+    .fake-asset { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 9px; border: 1px solid rgba(74,222,128,.23); border-radius: 8px; background: rgba(74,222,128,.055); }
+    .fake-asset-name { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--text-soft); font-size: .72rem; }
+    .fake-asset-name svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--green); }
+    .exe-pill { padding: 3px 7px; border-radius: 5px; color: var(--green); background: rgba(74,222,128,.12); font-size: .62rem; font-weight: 850; }
+    .fake-source { margin-top: 9px; color: var(--muted); font-size: .65rem; text-align: center; }
+
+    /* FAQ */
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 65px; align-items: start; }
+    .faq-aside { position: sticky; top: 120px; }
+    .faq-aside h2 { margin: 14px 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+    .faq-aside p { margin: 0 0 24px; color: var(--text-soft); font-size: .9rem; }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .2s ease, background .2s ease; }
+    .faq-item[open] { border-color: rgba(167,139,250,.34); background: var(--surface-solid); }
+    .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 22px; cursor: pointer; list-style: none; font-size: .94rem; font-weight: 760; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { width: 26px; height: 26px; display: grid; place-items: center; flex: 0 0 auto; content: "+"; border: 1px solid var(--line); border-radius: 8px; color: var(--purple-bright); font-size: 1.15rem; transition: transform .2s ease, background .2s ease; }
+    .faq-item[open] summary::after { content: "−"; background: rgba(124,58,237,.13); }
+    .faq-answer { padding: 0 22px 21px; color: var(--text-soft); font-size: .87rem; line-height: 1.8; }
+    .faq-answer p { margin: 0 0 10px; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+    .faq-answer a { color: var(--purple-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Help & report */
+    .help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .help-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .help-card.important { border-color: rgba(251,191,36,.2); background: linear-gradient(145deg, rgba(120,81,20,.1), var(--surface)); }
+    .help-card h3 { margin: 15px 0 8px; font-size: 1.2rem; }
+    .help-card p { margin: 0; color: var(--text-soft); font-size: .87rem; }
+    .help-card .button { margin-top: 23px; }
+    .help-icon { display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid var(--line); border-radius: 14px; color: var(--purple-bright); background: rgba(124,58,237,.11); }
+    .help-icon svg { width: 21px; height: 21px; }
+    .report-details { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg-soft); }
+    .report-details strong { display: block; margin-bottom: 9px; font-size: .8rem; }
+    .report-details ul { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: .78rem; }
+    .report-details li + li { margin-top: 5px; }
+
+    /* Safety callout */
+    .safety-banner { display: flex; align-items: flex-start; gap: 17px; padding: 23px 25px; border: 1px solid rgba(251,191,36,.2); border-radius: 17px; background: rgba(251,191,36,.055); }
+    .safety-banner > svg { width: 23px; height: 23px; margin-top: 2px; flex: 0 0 auto; color: var(--amber); }
+    .safety-banner strong { display: block; margin-bottom: 4px; font-size: .92rem; }
+    .safety-banner p { margin: 0; color: var(--text-soft); font-size: .83rem; }
+
+    /* CTA / footer */
+    .closing-cta { position: relative; overflow: hidden; padding: 85px 28px; border: 1px solid rgba(167,139,250,.23); border-radius: var(--radius-lg); background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,.26), transparent 60%), linear-gradient(145deg, rgba(31,22,48,.9), rgba(14,12,25,.95)); text-align: center; }
+    html[data-theme="light"] .closing-cta { background: radial-gradient(ellipse at 50% 0%, rgba(167,139,250,.25), transparent 60%), linear-gradient(145deg, #f1eaff, #f8f7ff); }
+    .closing-cta::before, .closing-cta::after { position: absolute; width: 250px; height: 250px; border: 1px solid rgba(196,181,253,.1); border-radius: 50%; content: ""; }
+    .closing-cta::before { top: -170px; left: -80px; }
+    .closing-cta::after { right: -80px; bottom: -170px; }
+    .closing-cta > * { position: relative; z-index: 1; }
+    .closing-cta .brand-mark { width: 58px; height: 58px; margin: 0 auto 21px; border-radius: 19px; }
+    .closing-cta .brand-mark svg { width: 34px; height: 34px; }
+    .closing-cta h2 { margin: 0 0 12px; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.065em; }
+    .closing-cta p { max-width: 570px; margin: 0 auto 26px; color: var(--text-soft); }
+    .closing-cta .hero-buttons { justify-content: center; }
+    .site-footer { padding: 58px 0 25px; border-top: 1px solid var(--line); background: rgba(0,0,0,.08); }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr .75fr .75fr; gap: 50px; padding-bottom: 45px; }
+    .footer-brand p { max-width: 350px; margin: 18px 0 0; color: var(--muted); font-size: .84rem; }
+    .footer-column h4 { margin: 0 0 15px; color: var(--text); font-size: .79rem; letter-spacing: .11em; text-transform: uppercase; }
+    .footer-column a { display: block; width: fit-content; margin: 9px 0; color: var(--muted); font-size: .83rem; transition: color .2s ease; }
+    .footer-column a:hover { color: var(--purple-bright); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .73rem; }
+    .footer-bottom strong { color: var(--text-soft); font-weight: 750; }
+    .back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 500; width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 15px; background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow-soft); opacity: 0; visibility: hidden; transform: translateY(12px); transition: all .25s ease; cursor: pointer; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top svg { width: 19px; height: 19px; }
+    .toast { position: fixed; right: 24px; bottom: 84px; z-index: 1500; max-width: min(360px, calc(100% - 48px)); padding: 13px 17px; border: 1px solid var(--line-strong); border-radius: 13px; background: var(--surface-solid); color: var(--text); box-shadow: var(--shadow); font-size: .82rem; opacity: 0; visibility: hidden; transform: translateY(12px); transition: all .25s ease; }
+    .toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    /* Entrance animations */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .08s; }
+    .reveal-delay-2 { transition-delay: .16s; }
+    .reveal-delay-3 { transition-delay: .24s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .hero h1 { font-size: clamp(3.2rem, 6.2vw, 5rem); }
+      .hero-visual { min-height: 470px; }
+      .app-window { width: 100%; }
+      .float-chip.top { right: -5px; }
+      .float-chip.bottom { left: -8px; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .step-card:nth-child(3)::after { display: none; }
+      .feature-card { padding: 23px; }
+      .faq-layout { gap: 38px; }
+    }
+    @media (max-width: 760px) {
+      :root { --nav-height: 70px; }
+      .container { width: min(var(--max), calc(100% - 36px)); }
+      .section { padding: 82px 0; }
+      .section-tight { padding: 60px 0; }
+      .nav-links {
+        position: absolute; top: calc(100% + 8px); right: 18px; left: 18px;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px; border: 1px solid var(--line-strong); border-radius: 17px;
+        background: var(--surface-solid); box-shadow: var(--shadow); backdrop-filter: blur(20px);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 13px; border-radius: 10px; }
+      .nav-links a:hover { background: var(--surface-hover); }
+      .menu-toggle { display: grid; }
+      .nav-actions .nav-download { display: none; }
+      .hero { min-height: auto; padding: 58px 0 82px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
+      .hero-copy { text-align: center; }
+      .announcement { margin-inline: auto; }
+      .hero h1 { margin-inline: auto; font-size: clamp(3.4rem, 13vw, 5.2rem); }
+      .hero-description { margin-inline: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-note { justify-content: center; }
+      .hero-visual { min-height: 420px; margin: 0 4px; }
+      .app-window { max-width: 500px; transform: none; }
+      .float-chip.top { top: 5px; right: -3px; }
+      .float-chip.bottom { bottom: 7px; left: -3px; }
+      .orbital { width: 390px; height: 390px; }
+      .hero-bottom { display: none; }
+      .tech-inner { flex-direction: column; align-items: flex-start; }
+      .tech-items { justify-content: flex-start; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-card { min-height: 220px; }
+      .about-panel { grid-template-columns: 1fr; }
+      .about-art { min-height: 280px; }
+      .about-symbol { width: 120px; height: 120px; border-radius: 36px; }
+      .about-symbol svg { width: 67px; height: 67px; }
+      .download-card { grid-template-columns: 1fr; }
+      .release-panel { max-width: none; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-card:nth-child(2)::after, .step-card:nth-child(4)::after { display: none; }
+      .step-card:nth-child(3)::after { display: block; }
+      .file-guide { grid-template-columns: 1fr; }
+      .faq-layout { grid-template-columns: 1fr; gap: 28px; }
+      .faq-aside { position: static; }
+      .help-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 30px); }
+      .brand-name { font-size: .96rem; }
+      .hero h1 { font-size: clamp(3rem, 14vw, 4.4rem); }
+      .hero-description { font-size: .94rem; }
+      .hero-buttons .button { width: 100%; }
+      .hero-visual { min-height: 335px; }
+      .window-content { min-height: 255px; grid-template-columns: 94px 1fr; }
+      .window-sidebar { padding: 15px 8px; }
+      .window-main { padding: 20px 14px; }
+      .window-card-grid { gap: 7px; margin-top: 16px; }
+      .window-card { min-height: 72px; padding: 8px; }
+      .window-card-icon { width: 21px; height: 21px; margin-bottom: 5px; }
+      .window-card strong { font-size: .58rem; }
+      .window-card small { font-size: .48rem; }
+      .window-status { margin-top: 10px; padding: 8px; font-size: .5rem; }
+      .window-logo { font-size: .62rem; }
+      .window-nav-item { padding: 7px 5px; font-size: .56rem; }
+      .float-chip { padding: 9px 11px; }
+      .float-chip .chip-icon { width: 29px; height: 29px; }
+      .float-chip strong { font-size: .68rem; }
+      .float-chip small { font-size: .57rem; }
+      .orbital { width: 300px; height: 300px; }
+      .hero-visual .float-chip.bottom { bottom: 0; }
+      .tech-items { gap: 15px 20px; }
+      .tech-item { font-size: .76rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-card { min-height: 0; }
+      .about-content { padding: 28px 23px; }
+      .download-actions { flex-direction: column; }
+      .download-actions .button { width: 100%; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: 0; }
+      .step-card::after, .step-card:nth-child(3)::after { display: none !important; }
+      .file-guide-intro { padding: 25px; }
+      .file-guide-visual { padding: 13px; }
+      .faq-item summary { padding: 17px; font-size: .87rem; }
+      .faq-answer { padding: 0 17px 18px; }
+      .help-card { padding: 25px; }
+      .closing-cta { padding: 65px 20px; }
+      .closing-cta .hero-buttons .button { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 16px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .back-to-top { right: 15px; bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="scrollProgress"></div></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Afterlife home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 19.6 12.4 29.2 16 19.6 19.6 16 29.2 12.4 19.6 2.8 16 12.4 12.4 16 2.8Z" fill="currentColor"/><circle cx="24.8" cy="6.5" r="2.1" fill="#fff"/><path d="m7 5 1 2.7 2.7 1L8 9.7 7 12.4 6 9.7 3.3 8.7 6 7.7 7 5Z" fill="#fff" opacity=".8"/></svg>
+        </span>
+        <span class="brand-name">AFTERLIFE<span>WINDOWS DESKTOP</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#download">Download</a>
+        <a href="#install">Installation</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/></svg>
+        </button>
+        <a class="button button-primary button-small nav-download" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+          Get Afterlife
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: Project identity and a decorative, illustrative desktop preview. -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="announcement"><span class="pulse-dot" aria-hidden="true"></span><span class="new">WELCOME</span><span>A new desktop experience awaits</span></div>
+          <h1>Meet your next <span class="line-two gradient-text">Afterlife.</span></h1>
+          <p class="hero-description">A Windows desktop application built with care. Discover the project, explore published releases, and get everything you need to start using Afterlife.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+              Download Afterlife
+            </a>
+            <a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.43-2.21 1.14-2.99-.11-.28-.5-1.42.11-2.96 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.13 1.77 1.13 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.02.75 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              Explore project
+            </a>
+          </div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Official downloads are published through GitHub Releases.</span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Decorative illustration of a desktop application window">
+          <div class="orbital" aria-hidden="true"><span class="orbital-dot one"></span><span class="orbital-dot two"></span></div>
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="app-window" aria-hidden="true">
+            <div class="window-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="window-title">AFTERLIFE / DESKTOP</span></div>
+            <div class="window-content">
+              <aside class="window-sidebar">
+                <div class="window-logo"><span class="window-logo-mark">✦</span> AFTERLIFE</div>
+                <div class="window-nav-item active"><i></i> Overview</div>
+                <div class="window-nav-item"><i></i> Discover</div>
+                <div class="window-nav-item"><i></i> Library</div>
+                <div class="window-nav-item"><i></i> Settings</div>
+              </aside>
+              <div class="window-main">
+                <div class="window-kicker">Your desktop space</div>
+                <h3>Welcome back.</h3>
+                <p>A little space to make your own.</p>
+                <div class="window-card-grid">
+                  <div class="window-card"><span class="window-card-icon">✧</span><strong>Discover</strong><small>Explore what's possible</small></div>
+                  <div class="window-card"><span class="window-card-icon">◈</span><strong>Your space</strong><small>Made for desktop</small></div>
+                  <div class="window-card"><span class="window-card-icon">⌘</span><strong>Get started</strong><small>One step at a time</small></div>
+                  <div class="window-card"><span class="window-card-icon">♡</span><strong>Made with care</strong><small>Built for Windows</small></div>
+                </div>
+                <div class="window-status"><span><i class="pulse-dot"></i> Project preview</span><b>AFTERLIFE</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-chip top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span><strong>Windows desktop</strong><small>A dedicated application</small></span></div>
+          <div class="float-chip bottom"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></span><span><strong>Published releases</strong><small>Available on GitHub</small></span></div>
+        </div>
+      </div>
+      <div class="hero-bottom"><div class="container"><div class="hero-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg> Made for Windows</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg> Desktop-focused</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> C# · .NET · WPF</span></div></div></div>
+    </section>
+
+    <div class="tech-strip" aria-label="Project technologies">
+      <div class="container tech-inner"><span class="tech-label">Built with familiar technologies</span><div class="tech-items">
+        <span class="tech-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 4.2 10.8 3v8.5H2V4.2Zm9.8-1.4L22 1.5v10h-10.2V2.8ZM2 12.8h8.8v8.4L2 20v-7.2Zm9.8 0H22v10l-10.2-1.4v-8.6Z"/></svg> Windows</span>
+        <span class="tech-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Z"/><path d="m3.5 6.8 8.5 4.4 8.5-4.4M12 11.2V22"/></svg> C#</span>
+        <span class="tech-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> .NET</span>
+        <span class="tech-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h6M7 16h10"/></svg> WPF</span>
+        <span class="tech-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.43-2.21 1.14-2.99-.11-.28-.5-1.42.11-2.96 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.13 1.77 1.13 2.99 0 4.28-2.6 5.22-5.08 5.5.4.35.75 1.02.75 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg> GitHub</span>
+      </div></div>
+    </div>
+
+    <!-- DISCOVER: The points below describe the project and distribution model. -->
+    <section class="section" id="discover">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Discover Afterlife</span>
+          <h2>A desktop project, <span class="gradient-text">made to be explored.</span></h2>
+          <p>Afterlife is distributed as a Windows desktop application. This website brings the essential project information, published downloads, and getting-started guidance together in one place.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="feature-number">01 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><h3>Windows desktop</h3><p>Afterlife is a dedicated Windows application designed to be used from your computer.</p></article>
+          <article class="feature-card reveal reveal-delay-1"><span class="feature-number">02 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><h3>Desktop-focused</h3><p>A desktop application rather than a browser-based product. The project is built around a native Windows app experience.</p></article>
+          <article class="feature-card reveal reveal-delay-2"><span class="feature-number">03 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>Familiar technologies</h3><p>Built with C#, .NET, and Windows Presentation Foundation (WPF).</p></article>
+          <article class="feature-card reveal"><span class="feature-number">04 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg></span><h3>Downloadable releases</h3><p>Find published application downloads in the project's official GitHub Releases page.</p></article>
+          <article class="feature-card reveal reveal-delay-1"><span class="feature-number">05 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></span><h3>Release history</h3><p>Review release titles and notes to understand changes published across versions.</p></article>
+          <article class="feature-card reveal reveal-delay-2"><span class="feature-number">06 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span><h3>Community feedback</h3><p>Report problems and share suggestions through the project's GitHub Issues tracker.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="About the project">
+      <div class="container">
+        <div class="about-panel reveal">
+          <div class="about-art"><div class="about-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 5 61 36 92 50 61 61 50 94 39 61 8 50 39 36 50 5Z" fill="currentColor"/><circle cx="76" cy="18" r="5" fill="#fff"/><path d="m21 17 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#fff" opacity=".7"/></svg></div></div>
+          <div class="about-content">
+            <span class="eyebrow">A little about us</span>
+            <h2>Welcome to <span class="gradient-text">Afterlife.</span></h2>
+            <p>Whether you are discovering Afterlife for the first time or returning to find a newer release, this page is designed to make the next step clear. You do not need developer tools or build instructions to install a published release.</p>
+            <ul class="about-points">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>One official place to find published downloads.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Practical installation and update instructions.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Clear routes to release notes, project information, and support.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD: GitHub links are the canonical source of application files. -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-copy">
+            <span class="eyebrow">Get started</span>
+            <h2>Your next step is <span class="gradient-text">just a download away.</span></h2>
+            <p>Get Afterlife from the official GitHub Releases page. Open the latest release, find the Windows application file in its Assets section, and download the published <strong>.exe</strong> file when one is provided.</p>
+            <div class="download-actions">
+              <a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg> Open latest release
+              </a>
+              <a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 5v14"/></svg> Browse all releases
+              </a>
+            </div>
+          </div>
+          <div class="release-panel" aria-live="polite">
+            <div class="release-top"><span class="release-label">Latest release</span><span class="release-badge">OFFICIAL</span></div>
+            <div class="release-version" id="releaseVersion">Check GitHub</div>
+            <div class="release-date" id="releaseDate">Open the official release page for current details.</div>
+            <div class="release-bottom"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3"/></svg><span id="assetCount">Published assets</span></span><a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Open latest release on GitHub">↗</a></div>
+            <div class="release-state" id="releaseState">Release details are provided by GitHub.</div>
+          </div>
+        </div>
+        <p class="download-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg><span>The exact functionality available depends on the application version. Review the corresponding release notes before installing or updating. Do not download source-code archives when your goal is simply to use a published application.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Installation & first launch</span>
+          <h2>Ready when <span class="gradient-text">you are.</span></h2>
+          <p>Follow these steps after downloading a published application file. The steps below describe the general release-installation process.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal"><h3>Download</h3><p>Visit the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">official Releases page</a> and download the Afterlife application asset.</p></article>
+          <article class="step-card reveal reveal-delay-1"><h3>Find the file</h3><p>Open your browser's download list or the folder where downloaded files are saved. Locate the Afterlife executable.</p></article>
+          <article class="step-card reveal reveal-delay-2"><h3>Review the file</h3><p>Confirm that the file came from the official repository. Read any Windows security notice carefully.</p></article>
+          <article class="step-card reveal reveal-delay-1"><h3>Launch</h3><p>Open the downloaded application file and follow any instructions or messages shown by Windows or Afterlife.</p></article>
+          <article class="step-card reveal reveal-delay-2"><h3>Explore</h3><p>Once the application opens, begin exploring the version you downloaded. Enjoy your Afterlife experience.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Choosing the correct download">
+      <div class="container file-guide">
+        <div class="file-guide-intro reveal">
+          <span class="eyebrow">A quick download tip</span>
+          <h3>Which file should I download?</h3>
+          <p>For ordinary use, choose the published application file ending in <strong>.exe</strong> when it is available in the release's <strong>Assets</strong> section. Source-code archives are intended for a different purpose and are not needed just to run a published application.</p>
+          <div style="height:20px"></div>
+          <a class="button button-secondary button-small" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">View release assets <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="file-guide-visual reveal reveal-delay-1">
+          <div class="fake-browser" aria-label="Illustration of a GitHub release asset list">
+            <div class="fake-browser-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="address">github.com / sleep-zzz0 / Afterlife / releases</span></div>
+            <div class="fake-release"><h4>Afterlife — Published release</h4><p>Example layout · The real filenames and assets are determined by each release.</p>
+              <div class="fake-assets"><div class="fake-assets-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg> Assets</div>
+                <div class="fake-asset"><span class="fake-asset-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Afterlife application file</span><span class="exe-pill">.EXE</span></div>
+                <div class="fake-source">Illustrative example only — use the actual assets shown by GitHub.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Updates & new versions</span>
+          <h2>Stay close to <span class="gradient-text">what's new.</span></h2>
+          <p>New versions, when published, are listed on GitHub Releases. Check the release titles and notes before choosing a version to download.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="feature-number">01</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></span><h3>Visit Releases</h3><p>Open the Afterlife Releases page to see versions published over time.</p></article>
+          <article class="feature-card reveal reveal-delay-1"><span class="feature-number">02</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Read the notes</h3><p>Review release titles and notes for version-specific changes and information.</p></article>
+          <article class="feature-card reveal reveal-delay-2"><span class="feature-number">03</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg></span><h3>Download the asset</h3><p>Choose the published application .exe asset for the version you intend to use, when available.</p></article>
+        </div>
+        <div style="margin-top:24px;text-align:center" class="reveal"><a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Explore release history <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <!-- FAQ wording is based on the project README and keeps version-specific uncertainty explicit. -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-aside reveal">
+          <span class="eyebrow">Questions, answered</span>
+          <h2>A few things you might <span class="gradient-text">wonder.</span></h2>
+          <p>Need a hand finding your way around? Start here. For version-specific details, always check the corresponding GitHub release notes.</p>
+          <a class="button button-secondary button-small" href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Ask for support <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="faq-list reveal reveal-delay-1">
+          <details class="faq-item"><summary>What is Afterlife?</summary><div class="faq-answer"><p>Afterlife is a Windows desktop application built with C#, .NET, and Windows Presentation Foundation (WPF). This website is the place to find project information and published downloads.</p></div></details>
+          <details class="faq-item"><summary>Where can I download Afterlife?</summary><div class="faq-answer"><p>Use the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">official latest release page</a>. Download files published by the Afterlife repository.</p></div></details>
+          <details class="faq-item"><summary>Which file should I choose?</summary><div class="faq-answer"><p>For ordinary use, choose the published Afterlife Windows application file ending in <strong>.exe</strong> when one is provided in the release's Assets section. You do not need source-code archives just to use the application.</p></div></details>
+          <details class="faq-item"><summary>Do I need developer tools to install it?</summary><div class="faq-answer"><p>No developer tools or build instructions are needed to install a published release. Download the application asset and follow the Windows launch flow.</p></div></details>
+          <details class="faq-item"><summary>How do I check for updates?</summary><div class="faq-answer"><p>Visit the <a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Releases page</a>, review the release titles and notes, open the version you want, and download its application .exe asset when available.</p></div></details>
+          <details class="faq-item"><summary>Why does Windows show a security warning?</summary><div class="faq-answer"><p>Windows may display security notices for downloaded applications. Confirm that the file came from the official repository, read the message carefully, and only continue when you are comfortable with the file and its source. Never ignore warnings for files from sources you do not trust.</p></div></details>
+          <details class="faq-item"><summary>What if the application does not start?</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the official release, and check its release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> with details about what happened.</p></div></details>
+          <details class="faq-item"><summary>Does every version have the same functionality?</summary><div class="faq-answer"><p>Not necessarily. The exact functionality available depends on the application version you download. Refer to the corresponding release notes for version-specific changes.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="troubleshooting">
+      <div class="container">
+        <div class="section-heading center reveal"><span class="eyebrow">Troubleshooting</span><h2>A small fix can go <span class="gradient-text">a long way.</span></h2><p>Try these basic checks when something does not go as expected.</p></div>
+        <div class="faq-list">
+          <details class="faq-item reveal"><summary>The download did not start</summary><div class="faq-answer"><p>Refresh the release page and try again. Check your browser's download list, and make sure you selected a file in the release's <strong>Assets</strong> section.</p></div></details>
+          <details class="faq-item reveal"><summary>The downloaded file seems incomplete</summary><div class="faq-answer"><p>Check that the download finished successfully. Remove the incomplete download and download the file again from the official release page.</p></div></details>
+          <details class="faq-item reveal"><summary>Windows displays a security warning</summary><div class="faq-answer"><p>Confirm that the file came from the official <a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Afterlife Releases page</a>. Read the warning and verify the file before deciding whether to run it. Do not ignore security warnings for files from sources you do not trust.</p></div></details>
+          <details class="faq-item reveal"><summary>The application does not start</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the official release, and check the release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> and describe what happened.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="container">
+        <div class="section-heading reveal"><span class="eyebrow">Bug reports & feedback</span><h2>Help make the next version <span class="gradient-text">better.</span></h2><p>Your feedback is valuable. If you encounter a problem or have an idea that could improve Afterlife, share it through the GitHub issue tracker.</p></div>
+        <div class="help-grid">
+          <article class="help-card reveal"><span class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg></span><h3>Report a bug</h3><p>Something unexpected happened? Open a GitHub issue and describe the problem clearly so it can be investigated.</p><div class="report-details"><strong>A useful report includes:</strong><ul><li>The Afterlife version you downloaded.</li><li>Your Windows version.</li><li>What you expected to happen.</li><li>What actually happened.</li><li>A screenshot or relevant error message, if available.</li></ul></div><a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issues <span aria-hidden="true">↗</span></a></article>
+          <article class="help-card important reveal reveal-delay-1"><span class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Keep your information safe</h3><p>When asking for support in a public issue, share only the information needed to explain the problem.</p><div class="report-details"><strong>Please do not post:</strong><ul><li>Passwords or authentication codes.</li><li>Private keys or access tokens.</li><li>Personal documents or private account details.</li><li>Other sensitive information.</li></ul></div><a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">Visit project repository <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Download safety reminder">
+      <div class="container"><div class="safety-banner reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4m0 4h.01"/></svg><div><strong>Download safety matters.</strong><p>Prefer downloads linked from the official repository. Check that the file is listed under the release you intended to download, let the download finish before opening it, review Windows security messages carefully, and avoid unofficial mirrors or files shared by unknown accounts.</p></div></div></div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container"><div class="closing-cta reveal">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 19.6 12.4 29.2 16 19.6 19.6 16 29.2 12.4 19.6 2.8 16 12.4 12.4 16 2.8Z" fill="currentColor"/><circle cx="24.8" cy="6.5" r="2.1" fill="#fff"/></svg></span>
+        <h2>Discover Afterlife.<br /><span class="gradient-text">Download. Launch. Enjoy.</span></h2>
+        <p>Thank you for taking the time to discover Afterlife. Every download, suggestion, bug report, and thoughtful piece of feedback is appreciated.</p>
+        <div class="hero-buttons"><a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">Download Afterlife <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Share feedback <span aria-hidden="true">↗</span></a></div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 19.6 12.4 29.2 16 19.6 19.6 16 29.2 12.4 19.6 2.8 16 12.4 12.4 16 2.8Z" fill="currentColor"/></svg></span><span class="brand-name">AFTERLIFE<span>WINDOWS DESKTOP</span></span></a>
+          <p>A Windows desktop application built with C#, .NET, and WPF. Discover the project and find published downloads in one place.</p>
+        </div>
+        <div class="footer-column"><h4>Explore</h4><a href="#discover">Discover Afterlife</a><a href="#download">Download</a><a href="#install">Installation</a><a href="#updates">Updates</a><a href="#faq">FAQ</a></div>
+        <div class="footer-column"><h4>Project links</h4><a href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">All releases ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Issues & support ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="currentYear">2026</span> <strong>Afterlife Project.</strong> All project information is provided for users.</span><span>Made with <span style="color:#c4b5fd" aria-label="love">♥</span> for the desktop experience.</span></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       AFTERLIFE — INTERACTION LAYER
+       Vanilla JavaScript only. The page remains usable without this script:
+       all important project and release links are ordinary HTML anchors.
+       ===================================================================== */
+    (() => {
+      "use strict";
+
+      const CONFIG = Object.freeze({
+        owner: "sleep-zzz0",
+        repository: "Afterlife",
+        apiLatestRelease: "https://api.github.com/repos/sleep-zzz0/Afterlife/releases/latest",
+        latestReleasePage: "https://github.com/sleep-zzz0/Afterlife/releases/latest",
+        allReleasesPage: "https://github.com/sleep-zzz0/Afterlife/releases",
+        issuesPage: "https://github.com/sleep-zzz0/Afterlife/issues",
+        requestTimeout: 6500
+      });
+
+      const $ = (selector, scope = document) => scope.querySelector(selector);
+      const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------------------------------------------------------------
+         Small, accessible toast notification used for non-critical UI.
+         --------------------------------------------------------------- */
+      let toastTimer = 0;
+      function showToast(message) {
+        const toast = $("#toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      /* ---------------------------------------------------------------
+         Theme preference. Local storage is optional; failure is harmless.
+         --------------------------------------------------------------- */
+      const themeToggle = $("#themeToggle");
+      const themeIcon = $("#themeIcon");
+      const root = document.documentElement;
+      const moonIcon = '<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"/>';
+      const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+
+      function readSavedTheme() {
+        try {
+          const saved = localStorage.getItem("afterlife-theme");
+          return saved === "light" || saved === "dark" ? saved : "dark";
+        } catch (error) {
+          return "dark";
+        }
+      }
+
+      function applyTheme(theme, announce = false) {
+        const nextTheme = theme === "light" ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        if (themeIcon) themeIcon.innerHTML = nextTheme === "dark" ? moonIcon : sunIcon;
+        if (themeToggle) {
+          const nextLabel = nextTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+          themeToggle.setAttribute("aria-label", nextLabel);
+          themeToggle.setAttribute("title", nextLabel);
+        }
+        try { localStorage.setItem("afterlife-theme", nextTheme); } catch (error) { /* Storage can be unavailable in private contexts. */ }
+        if (announce) showToast(nextTheme === "light" ? "Light theme enabled" : "Dark theme enabled");
+      }
+
+      applyTheme(readSavedTheme());
+      themeToggle?.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+
+      /* ---------------------------------------------------------------
+         Mobile navigation. Close after selecting a section or pressing Esc.
+         --------------------------------------------------------------- */
+      const menuToggle = $("#menuToggle");
+      const navLinks = $("#navLinks");
+      function closeMenu() {
+        if (!menuToggle || !navLinks) return;
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+      menuToggle?.addEventListener("click", () => {
+        const isOpen = navLinks?.classList.toggle("open") || false;
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+      $$("#navLinks a").forEach(link => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+      document.addEventListener("click", event => {
+        if (navLinks?.classList.contains("open") && !event.target.closest(".nav-inner")) closeMenu();
+      });
+
+      /* ---------------------------------------------------------------
+         Header elevation, reading progress, and back-to-top control.
+         Scroll work is coalesced with requestAnimationFrame.
+         --------------------------------------------------------------- */
+      const header = $("#siteHeader");
+      const progress = $("#scrollProgress");
+      const backToTop = $("#backToTop");
+      let scrollQueued = false;
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const percentage = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+        if (progress) progress.style.width = `${percentage}%`;
+        header?.classList.toggle("scrolled", scrollTop > 12);
+        backToTop?.classList.toggle("visible", scrollTop > 550);
+        scrollQueued = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!scrollQueued) {
+          scrollQueued = true;
+          window.requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      updateScrollUI();
+      backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
+
+      /* ---------------------------------------------------------------
+         In-view reveal effects. Content remains visible if IO is unsupported.
+         --------------------------------------------------------------- */
+      const revealItems = $$(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(item => revealObserver.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("in-view"));
+      }
+
+      /* ---------------------------------------------------------------
+         Active section hint for desktop navigation.
+         --------------------------------------------------------------- */
+      const observedSections = ["discover", "download", "install", "faq", "support"]
+        .map(id => document.getElementById(id)).filter(Boolean);
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            $$("#navLinks a").forEach(link => {
+              const active = link.getAttribute("href") === `#${id}`;
+              link.classList.toggle("active", active);
+              if (active) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+        observedSections.forEach(section => sectionObserver.observe(section));
+      }
+
+      /* ---------------------------------------------------------------
+         Keep one FAQ answer open at a time for a calmer reading experience.
+         --------------------------------------------------------------- */
+      $$(".faq-list").forEach(list => {
+        const items = $$("details.faq-item", list);
+        items.forEach(item => item.addEventListener("toggle", () => {
+          if (!item.open) return;
+          items.forEach(other => { if (other !== item) other.open = false; });
+        }));
+      });
+
+      /* ---------------------------------------------------------------
+         Optional GitHub release metadata.
+         - No download is proxied through this site.
+         - The canonical links remain available if the API is offline/rate-limited.
+         - Asset names are shown only when returned by the repository API.
+         --------------------------------------------------------------- */
+      const releaseVersion = $("#releaseVersion");
+      const releaseDate = $("#releaseDate");
+      const assetCount = $("#assetCount");
+      const releaseState = $("#releaseState");
+
+      function formatReleaseDate(dateValue) {
+        if (!dateValue) return "Date not provided";
+        const date = new Date(dateValue);
+        if (Number.isNaN(date.getTime())) return "Date not available";
+        try {
+          return new Intl.DateTimeFormat(undefined, { year: "numeric", month: "long", day: "numeric" }).format(date);
+        } catch (error) {
+          return date.toLocaleDateString();
+        }
+      }
+
+      function setReleaseFallback(message) {
+        if (releaseVersion) releaseVersion.textContent = "View on GitHub";
+        if (releaseDate) releaseDate.textContent = "Open the official page for the current version.";
+        if (assetCount) assetCount.textContent = "Release assets";
+        if (releaseState) releaseState.textContent = message || "Live release details could not be loaded. The official download links are still available.";
+      }
+
+      async function loadLatestRelease() {
+        if (!releaseVersion || !releaseDate || !assetCount || !releaseState) return;
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timeout = controller ? window.setTimeout(() => controller.abort(), CONFIG.requestTimeout) : 0;
+        try {
+          const response = await fetch(CONFIG.apiLatestRelease, {
+            method: "GET",
+            headers: { "Accept": "application/vnd.github+json" },
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
+          });
+          if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+          const release = await response.json();
+          if (!release || typeof release.tag_name !== "string") throw new Error("Unexpected release response");
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const executableAssets = assets.filter(asset => typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".exe"));
+          releaseVersion.textContent = release.tag_name;
+          releaseDate.textContent = `Published ${formatReleaseDate(release.published_at || release.created_at)}`;
+          assetCount.textContent = `${assets.length} asset${assets.length === 1 ? "" : "s"}`;
+          if (executableAssets.length > 0) {
+            releaseState.textContent = `${executableAssets.length} Windows .exe asset${executableAssets.length === 1 ? "" : "s"} listed in this release.`;
+          } else {
+            releaseState.textContent = "Check the release Assets section for the files published with this version.";
+          }
+        } catch (error) {
+          const reason = error && error.name === "AbortError" ? "The live release lookup timed out." : "Live release details are temporarily unavailable.";
+          setReleaseFallback(`${reason} Use the official GitHub release page to confirm the latest version.`);
+        } finally {
+          if (timeout) window.clearTimeout(timeout);
+        }
+      }
+      loadLatestRelease();
+
+      /* ---------------------------------------------------------------
+         Small external-link safety helper: links already use noopener and
+         noreferrer in markup; this catches any future target=_blank links.
+         --------------------------------------------------------------- */
+      $$('a[target="_blank"]').forEach(link => {
+        const relTokens = new Set((link.getAttribute("rel") || "").split(/\s+/).filter(Boolean));
+        relTokens.add("noopener");
+        relTokens.add("noreferrer");
+        link.setAttribute("rel", Array.from(relTokens).join(" "));
+      });
+
+      /* ---------------------------------------------------------------
+         Footer year. Static fallback remains in HTML for script-free clients.
+         --------------------------------------------------------------- */
+      const year = $("#currentYear");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      /* ---------------------------------------------------------------
+         Make any in-page anchor close the mobile menu and provide a toast
+         when a project destination is opened in a new tab (non-blocking).
+         --------------------------------------------------------------- */
+      $$('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", event => {
+          const targetId = anchor.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+          closeMenu();
+        });
+      });
+
+      /* A tiny diagnostic hook for maintainers, without exposing user data. */
+      window.AfterlifeSite = Object.freeze({
+        version: "1.0.0",
+        repository: `${CONFIG.owner}/${CONFIG.repository}`,
+        refreshRelease: loadLatestRelease,
+        showNotice: showToast
+      });
+    })();
+  </script>
+</body>
+</html>
