@@ -5,16 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090711" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="description" content="Discover Afterlife — a Windows desktop application. Explore the project, download published releases, learn how to install and update, and get support." />
-  <meta name="keywords" content="Afterlife, Windows desktop, C#, .NET, WPF, application, GitHub Releases" />
-  <meta name="author" content="Afterlife Project" />
+  <meta name="description" content="Afterlife is a Windows desktop application built with C#, .NET and WPF. Explore project information, read version-specific release notes, and find downloads published on GitHub." />
+  <meta name="keywords" content="Afterlife, Windows desktop application, C#, .NET, WPF, GitHub Releases" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Afterlife — A Windows Desktop Experience" />
-  <meta property="og:description" content="Discover Afterlife. Download. Launch. Enjoy." />
+  <meta property="og:title" content="Afterlife — Windows Desktop Application" />
+  <meta property="og:description" content="Project information, version-specific release notes, Windows downloads, and support for Afterlife." />
   <meta property="og:url" content="https://afterlife.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <title>Afterlife — A Windows Desktop Experience</title>
+  <title>Afterlife — Windows Desktop Application</title>
   <link rel="canonical" href="https://afterlife.github.io/" />
+  <link rel="describedby" href="/llms.txt" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Afterlife",
+    "url": "https://afterlife.github.io/",
+    "description": "Afterlife is a Windows desktop application built with C#, .NET, and Windows Presentation Foundation (WPF). This website provides project information and links to releases published on GitHub. Consult the notes for each release for version-specific functionality.",
+    "applicationCategory": "DesktopApplication",
+    "operatingSystem": "Windows",
+    "downloadUrl": "https://github.com/sleep-zzz0/Afterlife/releases/latest",
+    "codeRepository": "https://github.com/sleep-zzz0/Afterlife"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23c4a7ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23150d27'/%3E%3Cpath d='M32 8 38 25 56 32 38 39 32 56 25 39 8 32 25 25Z' fill='url(%23g)'/%3E%3Ccircle cx='47' cy='15' r='3' fill='white'/%3E%3C/svg%3E" />
   <style>
     /* =====================================================================
@@ -312,6 +327,18 @@
     .about-points { display: grid; gap: 13px; margin: 27px 0 0; padding: 0; list-style: none; }
     .about-points li { display: flex; align-items: flex-start; gap: 11px; color: var(--text-soft); font-size: .88rem; }
     .about-points svg { width: 17px; height: 17px; margin-top: 3px; flex: 0 0 auto; color: var(--green); }
+    .about-links { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 24px; }
+    .about-links a { color: var(--purple-bright); font-size: .84rem; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Project transparency */
+    .transparency-section { padding-top: 25px; }
+    .transparency-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .transparency-card { min-height: 178px; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .transparency-card h3 { margin: 0 0 9px; font-size: .98rem; }
+    .transparency-card p { margin: 0; color: var(--text-soft); font-size: .82rem; line-height: 1.75; }
+    .transparency-card a { color: var(--purple-bright); text-decoration: underline; text-underline-offset: 3px; }
+    .transparency-note { margin-top: 18px; padding: 19px 21px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); color: var(--text-soft); font-size: .84rem; }
+    .transparency-note strong { color: var(--text); }
 
     /* Download */
     .download-section { overflow: hidden; }
@@ -491,6 +518,7 @@
       .feature-card { min-height: 220px; }
       .about-panel { grid-template-columns: 1fr; }
       .about-art { min-height: 280px; }
+      .transparency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-symbol { width: 120px; height: 120px; border-radius: 36px; }
       .about-symbol svg { width: 67px; height: 67px; }
       .download-card { grid-template-columns: 1fr; }
@@ -534,6 +562,9 @@
       .feature-grid { grid-template-columns: 1fr; }
       .feature-card { min-height: 0; }
       .about-content { padding: 28px 23px; }
+      .transparency-grid { grid-template-columns: 1fr; }
+      .transparency-card { min-height: 0; }
+      .transparency-note { padding: 16px; }
       .download-actions { flex-direction: column; }
       .download-actions .button { width: 100%; }
       .steps-grid { grid-template-columns: 1fr; }
@@ -567,6 +598,8 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#discover">Discover</a>
+        <a href="#about">Project details</a>
+        <a href="#transparency">Safety</a>
         <a href="#download">Download</a>
         <a href="#install">Installation</a>
         <a href="#faq">FAQ</a>
@@ -593,9 +626,9 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="announcement"><span class="pulse-dot" aria-hidden="true"></span><span class="new">WELCOME</span><span>A new desktop experience awaits</span></div>
-          <h1>Meet your next <span class="line-two gradient-text">Afterlife.</span></h1>
-          <p class="hero-description">A Windows desktop application built with care. Discover the project, explore published releases, and get everything you need to start using Afterlife.</p>
+          <div class="announcement"><span class="pulse-dot" aria-hidden="true"></span><span class="new">WINDOWS APP</span><span>C# · .NET · WPF</span></div>
+          <h1>Afterlife for <span class="line-two gradient-text">Windows.</span></h1>
+          <p class="hero-description">Afterlife is a Windows desktop application developed with C#, .NET and Windows Presentation Foundation (WPF). This website is the project information and download hub. Check the release notes for the exact functionality included in each version.</p>
           <div class="hero-buttons">
             <a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
@@ -606,10 +639,10 @@
               Explore project
             </a>
           </div>
-          <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Official downloads are published through GitHub Releases.</span></div>
+          <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Project downloads and version notes are listed on GitHub Releases.</span></div>
         </div>
 
-        <div class="hero-visual" aria-label="Decorative illustration of a desktop application window">
+        <div class="hero-visual" aria-label="Decorative concept artwork for Afterlife; this is not a screenshot of the actual application">
           <div class="orbital" aria-hidden="true"><span class="orbital-dot one"></span><span class="orbital-dot two"></span></div>
           <div class="hero-glow" aria-hidden="true"></div>
           <div class="app-window" aria-hidden="true">
@@ -617,27 +650,27 @@
             <div class="window-content">
               <aside class="window-sidebar">
                 <div class="window-logo"><span class="window-logo-mark">✦</span> AFTERLIFE</div>
-                <div class="window-nav-item active"><i></i> Overview</div>
-                <div class="window-nav-item"><i></i> Discover</div>
-                <div class="window-nav-item"><i></i> Library</div>
-                <div class="window-nav-item"><i></i> Settings</div>
+                <div class="window-nav-item active"><i></i> Windows app</div>
+                <div class="window-nav-item"><i></i> C#</div>
+                <div class="window-nav-item"><i></i> .NET</div>
+                <div class="window-nav-item"><i></i> WPF</div>
               </aside>
               <div class="window-main">
-                <div class="window-kicker">Your desktop space</div>
-                <h3>Welcome back.</h3>
-                <p>A little space to make your own.</p>
+                <div class="window-kicker">PROJECT PROFILE</div>
+                <h3>Built for Windows.</h3>
+                <p>A desktop application built with C#, .NET and WPF.</p>
                 <div class="window-card-grid">
-                  <div class="window-card"><span class="window-card-icon">✧</span><strong>Discover</strong><small>Explore what's possible</small></div>
-                  <div class="window-card"><span class="window-card-icon">◈</span><strong>Your space</strong><small>Made for desktop</small></div>
-                  <div class="window-card"><span class="window-card-icon">⌘</span><strong>Get started</strong><small>One step at a time</small></div>
-                  <div class="window-card"><span class="window-card-icon">♡</span><strong>Made with care</strong><small>Built for Windows</small></div>
+                  <div class="window-card"><span class="window-card-icon">▣</span><strong>Windows</strong><small>Target platform</small></div>
+                  <div class="window-card"><span class="window-card-icon">{ }</span><strong>C#</strong><small>Programming language</small></div>
+                  <div class="window-card"><span class="window-card-icon">◈</span><strong>.NET</strong><small>Application framework</small></div>
+                  <div class="window-card"><span class="window-card-icon">▤</span><strong>WPF</strong><small>Desktop UI framework</small></div>
                 </div>
-                <div class="window-status"><span><i class="pulse-dot"></i> Project preview</span><b>AFTERLIFE</b></div>
+                <div class="window-status"><span><i class="pulse-dot"></i> Website concept artwork</span><b>NOT A SCREENSHOT</b></div>
               </div>
             </div>
           </div>
-          <div class="float-chip top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span><strong>Windows desktop</strong><small>A dedicated application</small></span></div>
-          <div class="float-chip bottom"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></span><span><strong>Published releases</strong><small>Available on GitHub</small></span></div>
+          <div class="float-chip top"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span><strong>Windows application</strong><small>Desktop software</small></span></div>
+          <div class="float-chip bottom"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg></span><span><strong>Project releases</strong><small>Version notes on GitHub</small></span></div>
         </div>
       </div>
       <div class="hero-bottom"><div class="container"><div class="hero-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg> Made for Windows</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg> Desktop-focused</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> C# · .NET · WPF</span></div></div></div>
@@ -658,35 +691,55 @@
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow">Discover Afterlife</span>
-          <h2>A desktop project, <span class="gradient-text">made to be explored.</span></h2>
-          <p>Afterlife is distributed as a Windows desktop application. This website brings the essential project information, published downloads, and getting-started guidance together in one place.</p>
+          <h2>A Windows application with <span class="gradient-text">clear project information.</span></h2>
+          <p>Afterlife is a Windows desktop application built with C#, .NET and WPF. The confirmed project information on this page describes its platform and technology stack; release notes are the source for version-specific features and changes.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card reveal"><span class="feature-number">01 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><h3>Windows desktop</h3><p>Afterlife is a dedicated Windows application designed to be used from your computer.</p></article>
-          <article class="feature-card reveal reveal-delay-1"><span class="feature-number">02 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><h3>Desktop-focused</h3><p>A desktop application rather than a browser-based product. The project is built around a native Windows app experience.</p></article>
+          <article class="feature-card reveal reveal-delay-1"><span class="feature-number">02 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><h3>Desktop application</h3><p>Afterlife is distributed as a Windows desktop application, not as a web app that runs inside your browser.</p></article>
           <article class="feature-card reveal reveal-delay-2"><span class="feature-number">03 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><h3>Familiar technologies</h3><p>Built with C#, .NET, and Windows Presentation Foundation (WPF).</p></article>
-          <article class="feature-card reveal"><span class="feature-number">04 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg></span><h3>Downloadable releases</h3><p>Find published application downloads in the project's official GitHub Releases page.</p></article>
+          <article class="feature-card reveal"><span class="feature-number">04 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9"/></svg></span><h3>GitHub releases</h3><p>Find versions and downloadable assets on the project's GitHub Releases page. Check the assets listed for the version you choose.</p></article>
           <article class="feature-card reveal reveal-delay-1"><span class="feature-number">05 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></span><h3>Release history</h3><p>Review release titles and notes to understand changes published across versions.</p></article>
           <article class="feature-card reveal reveal-delay-2"><span class="feature-number">06 / 06</span><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span><h3>Community feedback</h3><p>Report problems and share suggestions through the project's GitHub Issues tracker.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section-tight" aria-label="About the project">
+    <section class="section-tight" id="about" aria-label="About the Afterlife project">
       <div class="container">
         <div class="about-panel reveal">
           <div class="about-art"><div class="about-symbol" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 5 61 36 92 50 61 61 50 94 39 61 8 50 39 36 50 5Z" fill="currentColor"/><circle cx="76" cy="18" r="5" fill="#fff"/><path d="m21 17 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#fff" opacity=".7"/></svg></div></div>
           <div class="about-content">
-            <span class="eyebrow">A little about us</span>
-            <h2>Welcome to <span class="gradient-text">Afterlife.</span></h2>
-            <p>Whether you are discovering Afterlife for the first time or returning to find a newer release, this page is designed to make the next step clear. You do not need developer tools or build instructions to install a published release.</p>
+            <span class="eyebrow">Project details</span>
+            <h2>Know what <span class="gradient-text">Afterlife is.</span></h2>
+            <p>Afterlife is a Windows desktop application. The project information supplied for this website confirms its implementation stack—C#, .NET and Windows Presentation Foundation (WPF)—but does not provide a detailed, independently verified feature list. Rather than invent capabilities, this site directs you to the repository and the release notes for the version you intend to use.</p>
             <ul class="about-points">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>One official place to find published downloads.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Practical installation and update instructions.</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Clear routes to release notes, project information, and support.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Platform: Windows desktop.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Technology: C#, .NET and WPF.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Version-specific functionality: see the matching GitHub release notes.</span></li>
             </ul>
+            <div class="about-links"><a href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">View the project repository ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Read release notes ↗</a></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section-tight transparency-section" id="transparency">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Transparency & verification</span>
+          <h2>Check the details <span class="gradient-text">before you install.</span></h2>
+          <p>Use the repository and the specific release as your references. This website does not claim that an executable has been independently audited, digitally signed or certified safe.</p>
+        </div>
+        <div class="transparency-grid">
+          <article class="transparency-card reveal"><h3>Project repository</h3><p>The project is hosted at <a href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">github.com/sleep-zzz0/Afterlife</a>. Check the repository's current files, maintainers and documentation.</p></article>
+          <article class="transparency-card reveal reveal-delay-1"><h3>Release history</h3><p>Versions and release notes are published on <a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Confirm the version and exact asset name before downloading.</p></article>
+          <article class="transparency-card reveal reveal-delay-2"><h3>Publisher signature</h3><p>This page does not certify that the Windows executable is signed. In Windows file Properties, inspect the Digital Signatures tab if it exists and check the signer details.</p></article>
+          <article class="transparency-card reveal"><h3>File integrity</h3><p>Compare a SHA-256 hash only against a checksum published by the project for that exact release. A hash generated locally without a trusted reference does not authenticate a download.</p></article>
+          <article class="transparency-card reveal reveal-delay-1"><h3>License and permissions</h3><p>Review the repository for its <code>LICENSE</code> file and follow its terms. This website does not grant additional rights or imply that the application is open source.</p></article>
+          <article class="transparency-card reveal reveal-delay-2"><h3>Version-specific features</h3><p>The features available may differ between versions. Read the notes and documentation associated with the release you intend to install.</p></article>
+        </div>
+        <div class="transparency-note reveal"><strong>Important:</strong> If Microsoft Defender, SmartScreen or another security tool warns about the file, pause. Do not disable protection or bypass the warning to continue. If you cannot verify the file and understand the warning, do not run it; contact the project through <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</div>
       </div>
     </section>
 
@@ -697,7 +750,7 @@
           <div class="download-copy">
             <span class="eyebrow">Get started</span>
             <h2>Your next step is <span class="gradient-text">just a download away.</span></h2>
-            <p>Get Afterlife from the official GitHub Releases page. Open the latest release, find the Windows application file in its Assets section, and download the published <strong>.exe</strong> file when one is provided.</p>
+            <p>Open the Afterlife project on GitHub, review the latest release notes, and inspect the files in its <strong>Assets</strong> section. Download the Windows <strong>.exe</strong> only when that asset is present and you have verified that it belongs to the release you intended to use.</p>
             <div class="download-actions">
               <a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg> Open latest release
@@ -708,14 +761,14 @@
             </div>
           </div>
           <div class="release-panel" aria-live="polite">
-            <div class="release-top"><span class="release-label">Latest release</span><span class="release-badge">OFFICIAL</span></div>
-            <div class="release-version" id="releaseVersion">Check GitHub</div>
-            <div class="release-date" id="releaseDate">Open the official release page for current details.</div>
+            <div class="release-top"><span class="release-label">Latest release details</span><span class="release-badge">GITHUB RELEASES</span></div>
+            <div class="release-version" id="releaseVersion">Open GitHub</div>
+            <div class="release-date" id="releaseDate">Version and publication date are shown on GitHub.</div>
             <div class="release-bottom"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.8 7.5 4.3 7.5-4.3"/></svg><span id="assetCount">Published assets</span></span><a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Open latest release on GitHub">↗</a></div>
-            <div class="release-state" id="releaseState">Release details are provided by GitHub.</div>
+            <div class="release-state" id="releaseState">GitHub is the source of truth for release versions and assets.</div>
           </div>
         </div>
-        <p class="download-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg><span>The exact functionality available depends on the application version. Review the corresponding release notes before installing or updating. Do not download source-code archives when your goal is simply to use a published application.</span></p>
+        <p class="download-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg><span>The release page controls which versions and files are available. Read the notes and inspect the exact asset name before downloading. Source-code archives are not the application installer.</span></p>
       </div>
     </section>
 
@@ -727,10 +780,10 @@
           <p>Follow these steps after downloading a published application file. The steps below describe the general release-installation process.</p>
         </div>
         <div class="steps-grid">
-          <article class="step-card reveal"><h3>Download</h3><p>Visit the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">official Releases page</a> and download the Afterlife application asset.</p></article>
+          <article class="step-card reveal"><h3>Download</h3><p>Visit the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">Afterlife latest release page</a>. Read its notes and inspect the published assets.</p></article>
           <article class="step-card reveal reveal-delay-1"><h3>Find the file</h3><p>Open your browser's download list or the folder where downloaded files are saved. Locate the Afterlife executable.</p></article>
-          <article class="step-card reveal reveal-delay-2"><h3>Review the file</h3><p>Confirm that the file came from the official repository. Read any Windows security notice carefully.</p></article>
-          <article class="step-card reveal reveal-delay-1"><h3>Launch</h3><p>Open the downloaded application file and follow any instructions or messages shown by Windows or Afterlife.</p></article>
+          <article class="step-card reveal reveal-delay-2"><h3>Verify before opening</h3><p>Check the repository, release notes and asset name. Review the file with Windows Security. Inspect its digital signature if one is provided.</p></article>
+          <article class="step-card reveal reveal-delay-1"><h3>Decide whether to run</h3><p>If the file or publisher cannot be verified, or Windows Security raises an alert you cannot explain, do not run it. Never bypass SmartScreen or antivirus warnings just to install the app.</p></article>
           <article class="step-card reveal reveal-delay-2"><h3>Explore</h3><p>Once the application opens, begin exploring the version you downloaded. Enjoy your Afterlife experience.</p></article>
         </div>
       </div>
@@ -741,7 +794,7 @@
         <div class="file-guide-intro reveal">
           <span class="eyebrow">A quick download tip</span>
           <h3>Which file should I download?</h3>
-          <p>For ordinary use, choose the published application file ending in <strong>.exe</strong> when it is available in the release's <strong>Assets</strong> section. Source-code archives are intended for a different purpose and are not needed just to run a published application.</p>
+          <p>If the selected release includes a Windows application asset ending in <strong>.exe</strong>, inspect that exact file in the <strong>Assets</strong> section. Do not guess the filename, use a mirror, or mistake the automatically generated source-code archives for an installer.</p>
           <div style="height:20px"></div>
           <a class="button button-secondary button-small" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">View release assets <span aria-hidden="true">↗</span></a>
         </div>
@@ -751,7 +804,7 @@
             <div class="fake-release"><h4>Afterlife — Published release</h4><p>Example layout · The real filenames and assets are determined by each release.</p>
               <div class="fake-assets"><div class="fake-assets-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 7 8-4 8 4v10l-8 4-8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg> Assets</div>
                 <div class="fake-asset"><span class="fake-asset-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg> Afterlife application file</span><span class="exe-pill">.EXE</span></div>
-                <div class="fake-source">Illustrative example only — use the actual assets shown by GitHub.</div>
+                <div class="fake-source">Illustrative layout only — not a real release screenshot or a promise that an .exe is attached. Check the actual GitHub Assets list.</div>
               </div>
             </div>
           </div>
@@ -785,14 +838,16 @@
           <a class="button button-secondary button-small" href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Ask for support <span aria-hidden="true">↗</span></a>
         </div>
         <div class="faq-list reveal reveal-delay-1">
-          <details class="faq-item"><summary>What is Afterlife?</summary><div class="faq-answer"><p>Afterlife is a Windows desktop application built with C#, .NET, and Windows Presentation Foundation (WPF). This website is the place to find project information and published downloads.</p></div></details>
-          <details class="faq-item"><summary>Where can I download Afterlife?</summary><div class="faq-answer"><p>Use the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">official latest release page</a>. Download files published by the Afterlife repository.</p></div></details>
+          <details class="faq-item"><summary>What is Afterlife?</summary><div class="faq-answer"><p>Afterlife is a Windows desktop application developed with C#, .NET and Windows Presentation Foundation (WPF). The project information currently published for this site does not include a detailed feature inventory. Read the documentation and release notes in the <a href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">project repository</a> for the version you plan to use.</p></div></details>
+          <details class="faq-item"><summary>Where can I download Afterlife?</summary><div class="faq-answer"><p>Open the <a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">latest Afterlife release on GitHub</a>. Check the release title, notes and Assets list before choosing a file.</p></div></details>
           <details class="faq-item"><summary>Which file should I choose?</summary><div class="faq-answer"><p>For ordinary use, choose the published Afterlife Windows application file ending in <strong>.exe</strong> when one is provided in the release's Assets section. You do not need source-code archives just to use the application.</p></div></details>
-          <details class="faq-item"><summary>Do I need developer tools to install it?</summary><div class="faq-answer"><p>No developer tools or build instructions are needed to install a published release. Download the application asset and follow the Windows launch flow.</p></div></details>
+          <details class="faq-item"><summary>Does this website verify the downloaded EXE?</summary><div class="faq-answer"><p>No. This website links to the project's GitHub Releases page; it does not independently audit, certify or guarantee an executable. Review the file, the release notes and any verification information supplied with that exact release.</p></div></details>
+          <details class="faq-item"><summary>How can I check a digital signature or checksum?</summary><div class="faq-answer"><p>On Windows, open the file's Properties and inspect the Digital Signatures tab if it is present. Check that the signer matches the publisher information supplied by the project. Compare a SHA-256 checksum only when the same release publishes a trusted checksum value. A checksum calculated only on your own computer does not prove that a file is authentic.</p></div></details>
           <details class="faq-item"><summary>How do I check for updates?</summary><div class="faq-answer"><p>Visit the <a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Releases page</a>, review the release titles and notes, open the version you want, and download its application .exe asset when available.</p></div></details>
-          <details class="faq-item"><summary>Why does Windows show a security warning?</summary><div class="faq-answer"><p>Windows may display security notices for downloaded applications. Confirm that the file came from the official repository, read the message carefully, and only continue when you are comfortable with the file and its source. Never ignore warnings for files from sources you do not trust.</p></div></details>
-          <details class="faq-item"><summary>What if the application does not start?</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the official release, and check its release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> with details about what happened.</p></div></details>
+          <details class="faq-item"><summary>Why does Windows show a SmartScreen or security warning?</summary><div class="faq-answer"><p>A warning is a reason to pause and verify the download; it is not a reason to disable protection. Check that the repository and release are the ones you intended, review the publisher/signature details and scan results, and do not run the file if you cannot independently verify it. Do not bypass SmartScreen or antivirus alerts just to install Afterlife. Report unresolved concerns through GitHub Issues.</p></div></details>
+          <details class="faq-item"><summary>What if the application does not start?</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the project release, and check its release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> with details about what happened.</p></div></details>
           <details class="faq-item"><summary>Does every version have the same functionality?</summary><div class="faq-answer"><p>Not necessarily. The exact functionality available depends on the application version you download. Refer to the corresponding release notes for version-specific changes.</p></div></details>
+          <details class="faq-item"><summary>Does this site guarantee that Afterlife is safe?</summary><div class="faq-answer"><p>No website can establish that from a download link alone. This page provides project links and safety guidance; it does not perform an independent malware audit or guarantee any executable. Verify the exact file before using it.</p></div></details>
         </div>
       </div>
     </section>
@@ -802,9 +857,9 @@
         <div class="section-heading center reveal"><span class="eyebrow">Troubleshooting</span><h2>A small fix can go <span class="gradient-text">a long way.</span></h2><p>Try these basic checks when something does not go as expected.</p></div>
         <div class="faq-list">
           <details class="faq-item reveal"><summary>The download did not start</summary><div class="faq-answer"><p>Refresh the release page and try again. Check your browser's download list, and make sure you selected a file in the release's <strong>Assets</strong> section.</p></div></details>
-          <details class="faq-item reveal"><summary>The downloaded file seems incomplete</summary><div class="faq-answer"><p>Check that the download finished successfully. Remove the incomplete download and download the file again from the official release page.</p></div></details>
-          <details class="faq-item reveal"><summary>Windows displays a security warning</summary><div class="faq-answer"><p>Confirm that the file came from the official <a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">Afterlife Releases page</a>. Read the warning and verify the file before deciding whether to run it. Do not ignore security warnings for files from sources you do not trust.</p></div></details>
-          <details class="faq-item reveal"><summary>The application does not start</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the official release, and check the release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> and describe what happened.</p></div></details>
+          <details class="faq-item reveal"><summary>The downloaded file seems incomplete</summary><div class="faq-answer"><p>Check that the download finished successfully. Remove the incomplete download and download the file again from the project release page.</p></div></details>
+          <details class="faq-item reveal"><summary>Windows displays a security warning</summary><div class="faq-answer"><p>Stop before opening the file. Confirm the repository, release title and asset name; inspect signature information if available; and review the result in Windows Security. Do not disable SmartScreen, turn off antivirus protection, or choose to run a file just to get past a warning. If you cannot establish why the warning appeared, leave the file unopened and report the details through <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p></div></details>
+          <details class="faq-item reveal"><summary>The application does not start</summary><div class="faq-answer"><p>Confirm that the download completed, try downloading the application again from the project release, and check the release notes for version-specific information. If the problem continues, <a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">open an issue</a> and describe what happened.</p></div></details>
         </div>
       </div>
     </section>
@@ -820,13 +875,13 @@
     </section>
 
     <section class="section-tight" aria-label="Download safety reminder">
-      <div class="container"><div class="safety-banner reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4m0 4h.01"/></svg><div><strong>Download safety matters.</strong><p>Prefer downloads linked from the official repository. Check that the file is listed under the release you intended to download, let the download finish before opening it, review Windows security messages carefully, and avoid unofficial mirrors or files shared by unknown accounts.</p></div></div></div>
+      <div class="container"><div class="safety-banner reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4m0 4h.01"/></svg><div><strong>Never trade security for convenience.</strong><p>Use the project repository and the exact release you intended. Inspect the asset name and any published verification details. Do not bypass Microsoft Defender, SmartScreen or other security warnings. If the publisher or file cannot be verified, do not run it.</p></div></div></div>
     </section>
 
     <section class="section-tight">
       <div class="container"><div class="closing-cta reveal">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 19.6 12.4 29.2 16 19.6 19.6 16 29.2 12.4 19.6 2.8 16 12.4 12.4 16 2.8Z" fill="currentColor"/><circle cx="24.8" cy="6.5" r="2.1" fill="#fff"/></svg></span>
-        <h2>Discover Afterlife.<br /><span class="gradient-text">Download. Launch. Enjoy.</span></h2>
+        <h2>Explore Afterlife.<br /><span class="gradient-text">Understand. Verify. Download.</span></h2>
         <p>Thank you for taking the time to discover Afterlife. Every download, suggestion, bug report, and thoughtful piece of feedback is appreciated.</p>
         <div class="hero-buttons"><a class="button button-primary" href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">Download Afterlife <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Share feedback <span aria-hidden="true">↗</span></a></div>
       </div></div>
@@ -838,12 +893,12 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 19.6 12.4 29.2 16 19.6 19.6 16 29.2 12.4 19.6 2.8 16 12.4 12.4 16 2.8Z" fill="currentColor"/></svg></span><span class="brand-name">AFTERLIFE<span>WINDOWS DESKTOP</span></span></a>
-          <p>A Windows desktop application built with C#, .NET, and WPF. Discover the project and find published downloads in one place.</p>
+          <p>A Windows desktop application built with C#, .NET and WPF. This website links to project documentation, release notes, downloads and support.</p>
         </div>
-        <div class="footer-column"><h4>Explore</h4><a href="#discover">Discover Afterlife</a><a href="#download">Download</a><a href="#install">Installation</a><a href="#updates">Updates</a><a href="#faq">FAQ</a></div>
+        <div class="footer-column"><h4>Explore</h4><a href="#discover">Discover Afterlife</a><a href="#about">Project details</a><a href="#download">Download</a><a href="#install">Installation</a><a href="#updates">Updates</a><a href="#faq">FAQ</a></div>
         <div class="footer-column"><h4>Project links</h4><a href="https://github.com/sleep-zzz0/Afterlife" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/releases" target="_blank" rel="noopener noreferrer">All releases ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a><a href="https://github.com/sleep-zzz0/Afterlife/issues" target="_blank" rel="noopener noreferrer">Issues & support ↗</a></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="currentYear">2026</span> <strong>Afterlife Project.</strong> All project information is provided for users.</span><span>Made with <span style="color:#c4b5fd" aria-label="love">♥</span> for the desktop experience.</span></div>
+      <div class="footer-bottom"><span><span id="currentYear">2026</span> · Afterlife project information. Verify release details on GitHub before installing.</span><span>Made with <span style="color:#c4b5fd" aria-label="love">♥</span> for the desktop experience.</span></div>
     </div>
   </footer>
 
@@ -989,7 +1044,7 @@
       /* ---------------------------------------------------------------
          Active section hint for desktop navigation.
          --------------------------------------------------------------- */
-      const observedSections = ["discover", "download", "install", "faq", "support"]
+      const observedSections = ["discover", "about", "transparency", "download", "install", "faq", "support"]
         .map(id => document.getElementById(id)).filter(Boolean);
       if ("IntersectionObserver" in window) {
         const sectionObserver = new IntersectionObserver(entries => {
@@ -1041,10 +1096,10 @@
       }
 
       function setReleaseFallback(message) {
-        if (releaseVersion) releaseVersion.textContent = "View on GitHub";
-        if (releaseDate) releaseDate.textContent = "Open the official page for the current version.";
-        if (assetCount) assetCount.textContent = "Release assets";
-        if (releaseState) releaseState.textContent = message || "Live release details could not be loaded. The official download links are still available.";
+        if (releaseVersion) releaseVersion.textContent = "See GitHub";
+        if (releaseDate) releaseDate.textContent = "The GitHub page shows the current version.";
+        if (assetCount) assetCount.textContent = "Inspect release assets";
+        if (releaseState) releaseState.textContent = message || "Release metadata could not be loaded in this browser view. Open GitHub to inspect the live release.";
       }
 
       async function loadLatestRelease() {
@@ -1072,8 +1127,8 @@
             releaseState.textContent = "Check the release Assets section for the files published with this version.";
           }
         } catch (error) {
-          const reason = error && error.name === "AbortError" ? "The live release lookup timed out." : "Live release details are temporarily unavailable.";
-          setReleaseFallback(`${reason} Use the official GitHub release page to confirm the latest version.`);
+          const reason = error && error.name === "AbortError" ? "The release lookup timed out in this browser session." : "Automatic release metadata was not returned to this browser session.";
+          setReleaseFallback(`${reason} The GitHub release page remains the source of truth for versions and assets.`);
         } finally {
           if (timeout) window.clearTimeout(timeout);
         }
